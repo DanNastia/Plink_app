@@ -4,9 +4,11 @@ import { money } from './money'
 export default function PurchaseForecast({ available, onForecast }) {
   const [open, setOpen] = useState(false)
   const [price, setPrice] = useState('')
+  const [edited, setEdited] = useState(false)
+  const [emptyError, setEmptyError] = useState(false)
   const showForecast = open && available
   let result
-  let errorMessage
+  let errorMessage = emptyError ? 'Введите стоимость покупки' : null
   if (showForecast && price !== '') {
     try {
       result = onForecast(price)
@@ -18,6 +20,8 @@ export default function PurchaseForecast({ available, onForecast }) {
   function toggle() {
     setOpen(!open)
     setPrice('')
+    setEmptyError(false)
+    setEdited(false)
   }
 
   return <section><h2>Прогноз покупки</h2>
@@ -26,7 +30,11 @@ export default function PurchaseForecast({ available, onForecast }) {
     {showForecast && <div className="forecast">
       <label>Стоимость покупки, ₽<input aria-invalid={Boolean(errorMessage)}
         aria-describedby={errorMessage ? 'price-error' : undefined} inputMode="decimal"
-        value={price} onChange={event => setPrice(event.target.value)} /></label>
+        value={price} onChange={event => {
+          setEdited(true)
+          setEmptyError(false)
+          setPrice(event.target.value)
+        }} onBlur={() => setEmptyError(edited && !price)} /></label>
       {errorMessage && <p className="field-error" id="price-error">{errorMessage}</p>}
       {result && <dl>{[['Сейчас', result.before], ['После покупки', result.after]].map(([label, values]) =>
         <div key={label}><dt>{label}</dt><dd>{money(values.dailyLimitKop)} в день</dd><small>Дефицит {money(values.deficitKop)}</small></div>)}</dl>}

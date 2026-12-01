@@ -9,6 +9,13 @@ export default function DraftFields({ categories, today, type, onSubmitDraft }) 
   const date = selectedDate ?? defaultDate
   const [text, setText] = useState('')
   const [feedback, setFeedback] = useState('')
+  const [previousType, setPreviousType] = useState(type)
+  if (previousType !== type) {
+    setPreviousType(type)
+    setFeedback('')
+    if (!categories.some(([id]) => id === categoryId)) setCategory('')
+  }
+
   return <form onChange={() => setFeedback('')} onSubmit={event => {
     event.preventDefault()
     const fields = isPlan

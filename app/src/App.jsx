@@ -1,5 +1,8 @@
+import PwaMenu from './components/PwaMenu'
+import Navigation from './components/Navigation'
+import { sections } from './components/sections'
 import ThemeSwitcher from "./components/ThemeSwitcher"
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { calculateBalanceKop, parseAmountKop } from './finance.js'
 import { calculateBudget, forecastPurchase } from './budget-rules.js'
 import { loadState, saveState } from './storage.js'
@@ -62,6 +65,32 @@ export default function App() {
   const [{ state, readError }, setSession] = useState(readInitialState)
   const saved = useRef(state)
   const today = useToday()
+
+  const [active, setActive] = useState('home')
+  const [type, setType] = useState('expense')
+  const heading = useRef(null)
+  const positions = useRef({})
+  const navigating = useRef(false)
+
+  function navigate(id) {
+    if (active === id) return
+    positions.current[active] = window.scrollY
+    navigating.current = true
+    setActive(id)
+  }
+
+  useLayoutEffect(() => {
+    if (navigating.current) {
+      heading.current.focus({ preventScroll: true })
+      window.scrollTo(0, positions.current[active] ?? 0)
+      navigating.current = false
+    }
+  }, [active])
+
+  function startOperation(value) {
+    setType(value)
+    navigate('operation')
+  }
 
   function commit(change) {
     try {
@@ -137,24 +166,36 @@ export default function App() {
     }
     const available = budget?.status === 'available'
     content = <>
-      <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
-        nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} />
-      <div className="grid">
-        <TransactionForm onAddTransaction={addTransaction} categories={categories} today={today} />
-        <Obligations plans={state.obligations} categories={categories.expense} today={today}
+      <div hidden={active !== 'home'}>
+        <div className="home-grid">
+          <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
+              nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onStartOperation={startOperation} />
+          <div className="stack">
+            <PurchaseForecast available={available} onForecast={price => forecastPurchase(input, parseAmountKop(price))} />
+            <TransactionList entries={state.transactions} categories={categories} limit={3}
+              onHistory={() => navigate('history')} />
+          </div>
+        </div>
+      </div>
+      <div hidden={active !== 'operation'}>
+        <TransactionForm type={type} onTypeChange={setType} onAddTransaction={addTransaction} categories={categories} today={today} />
+      </div>
+      <div hidden={active !== 'plans'}>
+        <Obligations plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
           nextIncomeDate={available ? state.nextIncomeDate : null} onAdd={addObligation}
           onPay={id => changeObligation(id, true)} onCancel={id => changeObligation(id, false)} />
-        <PurchaseForecast available={available}
-          onForecast={price => forecastPurchase(input, parseAmountKop(price))} />
-        <ExpenseChart rows={expenseRows(state.transactions, categories.expense, today)} month={currentMonth(today)} />
       </div>
-      <TransactionList entries={state.transactions} categories={categories} />
+      {active === 'stats' && <ExpenseChart rows={expenseRows(state.transactions, categories.expense, today)} month={currentMonth(today)} />}
+      {active === 'history' && <TransactionList entries={state.transactions} categories={categories} />}
     </>
   }
 
-  return <main lang="ru">
-    <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span><ThemeSwitcher /></header>
-    <h1>Мой бюджет</h1>
-    {content}
-  </main>
+  return <div className="shell">
+    <Navigation active={active} onSelect={navigate} />
+    <main>
+      <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span><ThemeSwitcher /><PwaMenu /></header>
+      <h1 ref={heading} tabIndex={-1}>{sections.find(section => section.id === active).title}</h1>
+      {content}
+    </main>
+  </div>
 }
