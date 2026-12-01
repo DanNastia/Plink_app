@@ -1,3 +1,6 @@
+import BudgetManagement from './components/BudgetManagement'
+import { newBudget } from './components/newBudget.js'
+import { categories } from './categories.js'
 import PwaMenu from './components/PwaMenu'
 import Navigation from './components/Navigation'
 import { sections } from './components/sections'
@@ -64,6 +67,7 @@ export default function App() {
 
   const [active, setActive] = useState('home')
   const [type, setType] = useState('expense')
+  const [budgetVersion, setBudgetVersion] = useState(0)
   const heading = useRef(null)
   const positions = useRef({})
   const navigating = useRef(false)
@@ -157,6 +161,16 @@ export default function App() {
     })
   }
 
+  function resetBudget(amount) {
+    const error = commit((_, date) => newBudget(amount, date))
+    if (error === null) {
+      setBudgetVersion(version => version + 1)
+      setType('expense')
+      positions.current = {}
+    }
+    return error
+  }
+
   function saveDate(date) {
     return commit((previous, actionDate) => {
       if (date <= actionDate) throw new RangeError('Выберите будущую дату поступления.')
@@ -180,7 +194,7 @@ export default function App() {
     const available = budget?.status === 'available'
     content = <>
       <div hidden={active !== 'home'}>
-        <div className="home-grid">
+        <div className="home-grid" key={budgetVersion}>
           <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
               nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onStartOperation={startOperation} />
           <div className="stack">
@@ -189,12 +203,14 @@ export default function App() {
               onHistory={() => navigate('history')} />
           </div>
         </div>
+        <BudgetManagement onReset={resetBudget} />
       </div>
       <div hidden={active !== 'operation'}>
+        <TransactionForm key={budgetVersion} type={type} onTypeChange={setType} onAddTransaction={addTransaction} categories={categories} today={today} />
         <TransactionForm type={type} onTypeChange={setType} onAddTransaction={addTransaction} onAddCategory={addCategory} categories={categories} today={today} />
       </div>
       <div hidden={active !== 'plans'}>
-        <Obligations plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
+        <Obligations key={budgetVersion} plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
           nextIncomeDate={available ? state.nextIncomeDate : null} onAdd={addObligation}
           onPay={id => changeObligation(id, true)} onCancel={id => changeObligation(id, false)} />
       </div>
