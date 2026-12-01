@@ -1,3 +1,4 @@
+import { categories } from './categories.js'
 import PwaMenu from './components/PwaMenu'
 import Navigation from './components/Navigation'
 import { sections } from './components/sections'
@@ -14,11 +15,6 @@ import PurchaseForecast from './components/PurchaseForecast'
 import ExpenseChart from './components/ExpenseChart'
 import TransactionList from './components/TransactionList'
 import './App.css'
-
-const categories = {
-  income: [['stipend', 'Стипендия'], ['opening', 'Начальный остаток']],
-  expense: [['food', 'Продукты'], ['home', 'ЖКХ'], ['transport', 'Транспорт']],
-}
 
 function readInitialState() {
   try {
