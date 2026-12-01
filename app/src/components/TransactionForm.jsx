@@ -4,6 +4,6 @@ export default function TransactionForm({ type, onTypeChange, categories, today,
   return <section className="operation-form" aria-label="Добавить операцию">
     <div className="switch">{[['expense', 'Расход'], ['income', 'Доход']].map(([value, title]) =>
       <button key={value} type="button" aria-pressed={type === value} onClick={() => onTypeChange(value)}>{title}</button>)}</div>
-    <DraftFields key={type} type={type} categories={categories[type]} today={today} onSubmitDraft={onAddTransaction} />
+    <DraftFields type={type} categories={categories[type]} today={today} onSubmitDraft={onAddTransaction} />
   </section>
 }
