@@ -115,3 +115,10 @@ header { border-color: var(--surface-soft); }
   header .brand { position: fixed; top: var(--space-24); left: var(--space-24); z-index: 3; }
   .theme-switcher { margin-left: auto; }
 }
+
+.budget-management { margin-top: var(--space-24); }
+.budget-management dialog { width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text); padding: var(--space-24); }
+.budget-management dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.budget-management dialog h2 { margin: 0; }
+.reset-confirm { display: flex; align-items: center; min-height: 44px; gap: var(--space-8); }
+.reset-confirm input { width: 1.25rem; min-height: 1.25rem; flex: none; }
