@@ -1,9 +1,12 @@
 import { useState } from 'react'
 
-export default function DraftFields({ categories, today, type, onSubmitDraft }) {
+export default function DraftFields({ categories, today, type, onAddCategory, onSubmitDraft }) {
   const isPlan = type === 'plan'
   const [amount, setAmount] = useState('')
   const [categoryId, setCategory] = useState('')
+  const [categoryDraft, setCategoryDraft] = useState(null)
+  const [categoryError, setCategoryError] = useState('')
+  const editingCategory = categoryDraft !== null
   const defaultDate = isPlan ? '' : today
   const [selectedDate, setDate] = useState(null)
   const date = selectedDate ?? defaultDate
@@ -14,10 +17,23 @@ export default function DraftFields({ categories, today, type, onSubmitDraft }) 
   const [previousType, setPreviousType] = useState(type)
   if (previousType !== type) {
     setPreviousType(type)
+    setCategoryDraft(null)
+    setCategoryError('')
     setAttempted(false)
     setSaveError('')
     setFeedback('')
     if (!categories.some(([id]) => id === categoryId)) setCategory('')
+  }
+
+  function finishCategory() {
+    const { id, error } = onAddCategory(type, categoryDraft)
+    if (error) {
+      setCategoryError(error)
+      return
+    }
+    setCategory(id)
+    setCategoryDraft(null)
+    setCategoryError('')
   }
 
   return <form noValidate={!isPlan} className={attempted ? 'show-errors' : undefined} onChange={() => {
@@ -25,6 +41,7 @@ export default function DraftFields({ categories, today, type, onSubmitDraft }) 
     setSaveError('')
   }} onSubmit={event => {
     event.preventDefault()
+    if (editingCategory) return
     if (!isPlan && !event.currentTarget.checkValidity()) {
       setAttempted(true)
       event.currentTarget.querySelector(':invalid')?.focus()
@@ -52,14 +69,38 @@ export default function DraftFields({ categories, today, type, onSubmitDraft }) 
     <div className="fields">
       <label>Сумма, ₽<input required inputMode="decimal" pattern="(?!0+([.,]0+)?$)[0-9]+([.,][0-9]{1,2})?" title="Введите положительную сумму, например 12,34" value={amount} onChange={e => setAmount(e.target.value)} placeholder="0,00" />
         <small className="input-error">Введите положительную сумму, например 12,34.</small></label>
-      <label>Категория<select required value={categoryId} onChange={e => setCategory(e.target.value)}>
+      <label>Категория<select required value={editingCategory ? '+new' : categoryId} onChange={e => {
+        setCategoryError('')
+        if (e.target.value === '+new') setCategoryDraft('')
+        else {
+          setCategoryDraft(null)
+          setCategory(e.target.value)
+        }
+      }}>
         <option value="">Выберите категорию</option>{categories.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        {!isPlan && <option value="+new">+ Своя категория…</option>}
       </select>{!isPlan && <small className="input-error">Выберите категорию.</small>}</label>
     </div>
+    {editingCategory && <div>
+      <label>Название категории<input autoFocus value={categoryDraft} onChange={event => {
+        setCategoryDraft(event.target.value)
+        setCategoryError('')
+      }} onKeyDown={event => {
+        if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+          event.preventDefault()
+          finishCategory()
+        }
+      }} /></label>
+      {categoryError && <small role="alert">{categoryError}</small>}
+      <div className="fields">
+        <button type="button" onClick={finishCategory}>Добавить</button>
+        <button type="button" className="secondary" onClick={() => setCategoryDraft(null)}>Отмена</button>
+      </div>
+    </div>}
     <label>{isPlan ? 'Срок оплаты' : 'Дата'}<input type="date" required max={isPlan ? undefined : today} value={date} onChange={e => setDate(e.target.value)} />
       {!isPlan && <small className="input-error">Укажите дату не позднее сегодняшней.</small>}</label>
     {!isPlan && <label>Комментарий (необязательно)<input value={text} onChange={e => setText(e.target.value)} /></label>}
-    <button>{isPlan ? 'Сохранить платёж' : type === 'income' ? 'Добавить доход' : 'Добавить расход'}</button>
+    <button disabled={editingCategory}>{isPlan ? 'Сохранить платёж' : type === 'income' ? 'Добавить доход' : 'Добавить расход'}</button>
     {saveError && <small role="alert">{saveError}</small>}
     <small role="status" className={isPlan ? undefined : 'operation-success'}>{feedback}</small>
   </form>

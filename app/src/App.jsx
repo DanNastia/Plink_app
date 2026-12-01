@@ -5,6 +5,7 @@ import ThemeSwitcher from "./components/ThemeSwitcher"
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { calculateBalanceKop, parseAmountKop } from './finance.js'
 import { calculateBudget, forecastPurchase } from './budget-rules.js'
+import { builtInCategories, categoryNameKey, resolveCategories } from './categories.js'
 import { loadState, saveState } from './storage.js'
 import { currentMonth, displayDate, expenseRows, localDate } from './components/budgetView.js'
 import BudgetSummary from './components/BudgetSummary'
@@ -15,14 +16,9 @@ import ExpenseChart from './components/ExpenseChart'
 import TransactionList from './components/TransactionList'
 import './App.css'
 
-const categories = {
-  income: [['stipend', 'Стипендия'], ['opening', 'Начальный остаток']],
-  expense: [['food', 'Продукты'], ['home', 'ЖКХ'], ['transport', 'Транспорт']],
-}
-
 function readInitialState() {
   try {
-    return { state: loadState(categories), readError: null }
+    return { state: loadState(builtInCategories), readError: null }
   } catch (error) {
     return { state: null, readError: error.message }
   }
@@ -97,13 +93,29 @@ export default function App() {
       const actionDate = localDate()
       const next = change(saved.current, actionDate)
       calculateBudget(budgetInput(next, actionDate))
-      saveState(next, categories)
+      saveState(next, builtInCategories)
       saved.current = next
       setSession({ state: next, readError: null })
       return null
     } catch (error) {
       return error.message
     }
+  }
+
+  function addCategory(type, rawName) {
+    const name = rawName.trim()
+    if (!name) return { error: 'Введите название категории.' }
+    const custom = saved.current.customCategories ?? { income: [], expense: [] }
+    const list = resolveCategories(builtInCategories, custom)[type]
+    const existing = list.find(([, title]) => categoryNameKey(title) === categoryNameKey(name))
+    if (existing) return { id: existing[0] }
+
+    const id = 'custom-' + crypto.randomUUID()
+    const error = commit(previous => ({
+      ...previous,
+      customCategories: { ...custom, [type]: [...custom[type], [id, name]] },
+    }))
+    return error ? { error } : { id }
   }
 
   function addTransaction({ rawAmount, ...fields }) {
@@ -156,6 +168,7 @@ export default function App() {
   if (readError) {
     content = <p role="alert">Не удалось прочитать сохранённые данные. {readError}</p>
   } else {
+    const categories = resolveCategories(builtInCategories, state.customCategories)
     const input = budgetInput(state, today)
     let budget
     let budgetError
@@ -178,7 +191,7 @@ export default function App() {
         </div>
       </div>
       <div hidden={active !== 'operation'}>
-        <TransactionForm type={type} onTypeChange={setType} onAddTransaction={addTransaction} categories={categories} today={today} />
+        <TransactionForm type={type} onTypeChange={setType} onAddTransaction={addTransaction} onAddCategory={addCategory} categories={categories} today={today} />
       </div>
       <div hidden={active !== 'plans'}>
         <Obligations plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
