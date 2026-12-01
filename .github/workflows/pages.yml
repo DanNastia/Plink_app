@@ -1,0 +1,59 @@
+name: Plink Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: app/dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish Plink
+        id: publish
+        uses: actions/deploy-pages@v4
+      - name: Verify published PWA
+        env:
+          PAGE_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          base="${PAGE_URL%/}/"
+          curl -fsSL --retry 4 --retry-all-errors "${base}" | grep -F 'manifest.webmanifest'
+          curl -fsSL --retry 4 --retry-all-errors "${base}manifest.webmanifest" | jq -e '.name == "Plink" and .scope == "/Plink_app/" and .start_url == .scope'
+          curl -fsSL --retry 4 --retry-all-errors "${base}sw.js" | grep -q 'workbox'
