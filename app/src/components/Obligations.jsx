@@ -14,13 +14,13 @@ function planStatus(plan, today, nextIncomeDate, transactions) {
   return parts.length ? parts.join(' · ') : 'Запланировано'
 }
 
-export default function Obligations({ plans, transactions, categories, historicalCategories, today, nextIncomeDate, onAdd, onPay, onCancel }) {
+export default function Obligations({ plans, transactions, categories, today, nextIncomeDate, onAdd, onPay, onCancel }) {
   const [message, setMessage] = useState('')
   return <section><h2>Обязательные платежи</h2>
     {plans.length === 0 && <p>Обязательных платежей пока нет.</p>}
     {plans.map(plan => <div className="plan" key={plan.id}>
       <div className="line"><strong>{plan.title}</strong><b>{money(plan.amountKop)}</b></div>
-      <small>{historicalCategories.find(([id]) => id === plan.categoryId)?.[1]}</small>
+      <small>{categories.find(([id]) => id === plan.categoryId)?.[1]}</small>
       <p>До {displayDate(plan.dueDate)} · {planStatus(plan, today, nextIncomeDate, transactions)}</p>
       {plan.paidTransactionId === null && <div className="actions">
         <button onClick={() => setMessage(onPay(plan.id) ?? 'Платёж оплачен.')}>Оплатить</button>
