@@ -19,7 +19,7 @@ export default defineConfig({
         start_url: base,
         scope: base,
         display: 'standalone',
-        background_color: '#fffdf8',
+        background_color: '#f5f5ec',
         theme_color: '#c5d6a5',
         icons: [
           { src: 'icons/plink-192.png', sizes: '192x192', type: 'image/png' },
