@@ -82,7 +82,7 @@ export default function DraftFields({ categories, today, type, onAddCategory, on
         {!isPlan && <option value="+new">+ Своя категория…</option>}
       </select><small id={id + '-category'} className="input-error">Выберите категорию.</small></label>
     </div>
-    {editingCategory && <div>
+    {editingCategory && <div className="stack">
       <label>Название категории<input autoFocus value={categoryDraft} onChange={event => {
         setCategoryDraft(event.target.value)
         setCategoryError('')
