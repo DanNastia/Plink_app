@@ -1,6 +1,6 @@
 import BudgetManagement from './components/BudgetManagement'
 import { newBudget } from './components/newBudget.js'
-import { categories } from './categories.js'
+import { categories, resolveCategories } from './categories.js'
 import PwaMenu from './components/PwaMenu'
 import Navigation from './components/Navigation'
 import { sections } from './components/sections'
@@ -8,7 +8,6 @@ import ThemeSwitcher from "./components/ThemeSwitcher"
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { calculateBalanceKop, parseAmountKop } from './finance.js'
 import { calculateBudget, forecastPurchase } from './budget-rules.js'
-import { categories as builtInCategories, categoryNameKey, resolveCategories } from './categories.js'
 import { loadState, saveState } from './storage.js'
 import { currentMonth, displayDate, expenseRows, localDate } from './components/budgetView.js'
 import BudgetSummary from './components/BudgetSummary'
@@ -21,7 +20,7 @@ import './App.css'
 
 function readInitialState() {
   try {
-    return { state: loadState(builtInCategories), readError: null }
+    return { state: loadState(categories), readError: null }
   } catch (error) {
     return { state: null, readError: error.message }
   }
@@ -97,29 +96,13 @@ export default function App() {
       const actionDate = localDate()
       const next = change(saved.current, actionDate)
       calculateBudget(budgetInput(next, actionDate))
-      saveState(next, builtInCategories)
+      saveState(next, categories)
       saved.current = next
       setSession({ state: next, readError: null })
       return null
     } catch (error) {
       return error.message
     }
-  }
-
-  function addCategory(type, rawName) {
-    const name = rawName.trim()
-    if (!name) return { error: 'Введите название категории.' }
-    const custom = saved.current.customCategories ?? { income: [], expense: [] }
-    const list = resolveCategories(builtInCategories, custom)[type]
-    const existing = list.find(([, title]) => categoryNameKey(title) === categoryNameKey(name))
-    if (existing) return { id: existing[0] }
-
-    const id = 'custom-' + crypto.randomUUID()
-    const error = commit(previous => ({
-      ...previous,
-      customCategories: { ...custom, [type]: [...custom[type], [id, name]] },
-    }))
-    return error ? { error } : { id }
   }
 
   function addTransaction({ rawAmount, ...fields }) {
@@ -182,7 +165,7 @@ export default function App() {
   if (readError) {
     content = <p role="alert">Не удалось прочитать сохранённые данные. {readError}</p>
   } else {
-    const categories = resolveCategories(builtInCategories, state.customCategories)
+    const historicalCategories = resolveCategories(categories, state.customCategories)
     const input = budgetInput(state, today)
     let budget
     let budgetError
@@ -199,7 +182,7 @@ export default function App() {
               nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onStartOperation={startOperation} />
           <div className="stack">
             <PurchaseForecast available={available} onForecast={price => forecastPurchase(input, parseAmountKop(price))} />
-            <TransactionList entries={state.transactions} categories={categories} limit={3}
+            <TransactionList entries={state.transactions} categories={historicalCategories} limit={3}
               onHistory={() => navigate('history')} />
           </div>
         </div>
@@ -207,15 +190,14 @@ export default function App() {
       </div>
       <div hidden={active !== 'operation'}>
         <TransactionForm key={budgetVersion} type={type} onTypeChange={setType} onAddTransaction={addTransaction} categories={categories} today={today} />
-        <TransactionForm type={type} onTypeChange={setType} onAddTransaction={addTransaction} onAddCategory={addCategory} categories={categories} today={today} />
       </div>
       <div hidden={active !== 'plans'}>
-        <Obligations key={budgetVersion} plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
+        <Obligations key={budgetVersion} plans={state.obligations} transactions={state.transactions} categories={categories.expense} historicalCategories={historicalCategories.expense} today={today}
           nextIncomeDate={available ? state.nextIncomeDate : null} onAdd={addObligation}
           onPay={id => changeObligation(id, true)} onCancel={id => changeObligation(id, false)} />
       </div>
-      {active === 'stats' && <ExpenseChart rows={expenseRows(state.transactions, categories.expense, today)} month={currentMonth(today)} />}
-      {active === 'history' && <TransactionList entries={state.transactions} categories={categories} />}
+      {active === 'stats' && <ExpenseChart rows={expenseRows(state.transactions, historicalCategories.expense, today)} month={currentMonth(today)} />}
+      {active === 'history' && <TransactionList entries={state.transactions} categories={historicalCategories} />}
     </>
   }
 
