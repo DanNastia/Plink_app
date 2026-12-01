@@ -18,7 +18,7 @@ App импортирует разбор сумм и баланс из [finance.j
 |---|---|---|---|---|
 | parseAmountKop | input: string, например «12,34» | number, например 1234 | TypeError при неверном формате, знаке или лишних дробных цифрах. RangeError при нуле или выходе за безопасный диапазон | TransactionForm, Obligations, PurchaseForecast через обработчики App |
 | sumIncomeKop | transactions: Transaction[] | number, сумма доходов, для пустого массива 0 | TypeError при неизвестном type. RangeError при некорректной сумме дохода или переполнении его итога | App косвенно через calculateBalanceKop для BudgetSummary |
-| sumExpenseKop | transactions: Transaction[] | number, сумма расходов, для пустого массива 0 | TypeError при неизвестном type. RangeError при некорректной сумме расхода или переполнении его итога | App косвенно через calculateBalanceKop для BudgetSummary |
+| sumExpenseKop | transactions: Transaction[] | number, сумма расходов, для пустого массива 0 | TypeError при неизвестном type. RangeError при некорректной сумме расхода или переполнении его итога | App через calculateBalanceKop для BudgetSummary и через expenseRows для ExpenseChart |
 | calculateBalanceKop | transactions: Transaction[] | number, остаток со знаком, для пустого массива 0 | Передаёт ошибки двух функций суммирования | App для BudgetSummary и входа бюджета |
 | calculateBudget | input: BudgetInput | Budget | TypeError при неверном формате проверяемой даты, RangeError при несуществующей дате, недопустимой сумме или переполнении. Отсутствие будущего периода выражено статусом | BudgetSummary, PurchaseForecast через App |
 | forecastPurchase | input: BudgetInput, purchaseKop: number > 0 | При доступном периоде {status:'available', before: Budget, after: Budget}, иначе {status:'unavailable'} | При доступном периоде проверяет цену и переполнение. Прогноз не записывает расход | PurchaseForecast через App |
@@ -31,10 +31,10 @@ App импортирует разбор сумм и баланс из [finance.j
 | Где находятся данные | Содержимое и передача |
 |---|---|
 | Сохраняемое состояние App | Только transactions, obligations, nextIncomeDate в plink.v1. При оплате App связывает ровно один расход с планом и записывает оба изменения вместе. Повторная команда по уже оплаченному id ничего не добавляет |
-| Состояние текущего сеанса | App отслеживает today и ошибки чтения/записи. В полночь и при возврате фокуса обновляет today. В формах локально живут ввод, выбранная категория, черновик даты или цены и состояние открытия |
+| Состояние текущего сеанса | App отслеживает today, активный раздел, тип операции и ошибку чтения. Ошибку записи обработчик возвращает форме. В полночь и при возврате фокуса обновляет today. В формах локально живут ввод, выбранная категория, черновик даты или цены и состояние открытия |
 | Вычисляемые при показе | Баланс, бюджет, сравнение покупки и строки диаграммы. App получает их из ядра. React отвечает за формат рублей, подписи и доступность действий |
-| Props сводки и форм | BudgetSummary получает баланс, Budget, дату и onSaveDate. TransactionForm получает today, категории и onAddTransaction. Obligations получает планы, today, дату поступления, категории и onAdd/onPay/onCancel |
-| Props прогноза, диаграммы и журнала | PurchaseForecast получает статус периода и onForecast(rawPrice: string); обработчик возвращает результат прогноза или выбрасывает ошибку, которую показывает форма. ExpenseChart получает месяц и подписанные строки агрегата. TransactionList получает операции и справочник |
+| Props сводки и форм | BudgetSummary получает баланс, Budget, дату, onSaveDate и onStartOperation. TransactionForm получает type, onTypeChange, today, категории и onAddTransaction. Obligations получает планы, операции для даты оплаты, today, дату поступления, категории и onAdd/onPay/onCancel |
+| Props прогноза, диаграммы и журнала | PurchaseForecast получает статус периода и onForecast(rawPrice: string); обработчик возвращает результат прогноза или выбрасывает ошибку, которую показывает форма. ExpenseChart получает месяц и подписанные строки агрегата. TransactionList получает операции и справочник, а на главной также limit=3 и onHistory |
 
 ## Контрольный пример
 
