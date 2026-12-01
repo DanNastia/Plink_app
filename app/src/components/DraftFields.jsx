@@ -9,21 +9,39 @@ export default function DraftFields({ categories, today, type, onSubmitDraft }) 
   const date = selectedDate ?? defaultDate
   const [text, setText] = useState('')
   const [feedback, setFeedback] = useState('')
+  const [attempted, setAttempted] = useState(false)
+  const [saveError, setSaveError] = useState('')
   const [previousType, setPreviousType] = useState(type)
   if (previousType !== type) {
     setPreviousType(type)
+    setAttempted(false)
+    setSaveError('')
     setFeedback('')
     if (!categories.some(([id]) => id === categoryId)) setCategory('')
   }
 
-  return <form onChange={() => setFeedback('')} onSubmit={event => {
+  return <form noValidate={!isPlan} className={attempted ? 'show-errors' : undefined} onChange={() => {
+    setFeedback('')
+    setSaveError('')
+  }} onSubmit={event => {
     event.preventDefault()
+    if (!isPlan && !event.currentTarget.checkValidity()) {
+      setAttempted(true)
+      event.currentTarget.querySelector(':invalid')?.focus()
+      return
+    }
     const fields = isPlan
       ? { title: text.trim(), rawAmount: amount, categoryId, dueDate: date }
       : { type, rawAmount: amount, categoryId, date, comment: text }
     const error = onSubmitDraft(fields)
-    setFeedback(error ?? (isPlan ? 'Платёж сохранён.' : 'Операция добавлена.'))
-    if (error) return
+    if (error != null) {
+      setFeedback('')
+      setSaveError(error || 'Не удалось сохранить запись.')
+      return
+    }
+    setAttempted(false)
+    setSaveError('')
+    setFeedback(isPlan ? 'Платёж сохранён.' : fields.type === 'income' ? 'Доход добавлен' : 'Расход добавлен')
 
     setAmount('')
     setCategory('')
@@ -36,11 +54,13 @@ export default function DraftFields({ categories, today, type, onSubmitDraft }) 
         <small className="input-error">Введите положительную сумму, например 12,34.</small></label>
       <label>Категория<select required value={categoryId} onChange={e => setCategory(e.target.value)}>
         <option value="">Выберите категорию</option>{categories.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </select></label>
+      </select>{!isPlan && <small className="input-error">Выберите категорию.</small>}</label>
     </div>
-    <label>{isPlan ? 'Срок оплаты' : 'Дата'}<input type="date" required max={isPlan ? undefined : today} value={date} onChange={e => setDate(e.target.value)} /></label>
+    <label>{isPlan ? 'Срок оплаты' : 'Дата'}<input type="date" required max={isPlan ? undefined : today} value={date} onChange={e => setDate(e.target.value)} />
+      {!isPlan && <small className="input-error">Укажите дату не позднее сегодняшней.</small>}</label>
     {!isPlan && <label>Комментарий (необязательно)<input value={text} onChange={e => setText(e.target.value)} /></label>}
     <button>{isPlan ? 'Сохранить платёж' : type === 'income' ? 'Добавить доход' : 'Добавить расход'}</button>
-    <small role="status">{feedback}</small>
+    {saveError && <small role="alert">{saveError}</small>}
+    <small role="status" className={isPlan ? undefined : 'operation-success'}>{feedback}</small>
   </form>
 }
