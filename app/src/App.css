@@ -41,9 +41,11 @@ small { display: block; color: var(--muted); font-size: .875rem; }
 .track i { display: block; height: 100%; background: var(--chart-fill); }
 ul { list-style: none; padding: 0; }
 li { padding: var(--space-12) 0; border-top: 1px solid var(--border); }
-.input-error, small[role=status]:empty { display: none; }
-form:not([novalidate]) input:user-invalid + .input-error,
-.show-errors :invalid + .input-error { display: block; }
+.fields { align-items: start; }
+.input-error { visibility: hidden; }
+small[role=status]:empty { display: none; }
+form:not([novalidate]) :user-invalid + .input-error,
+.show-errors :invalid + .input-error { visibility: visible; }
 .operation-success:not(:empty) {
   padding: var(--space-12) var(--space-16);
   border-inline-start: 4px solid var(--success);

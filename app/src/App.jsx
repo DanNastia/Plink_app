@@ -5,7 +5,7 @@ import ThemeSwitcher from "./components/ThemeSwitcher"
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { calculateBalanceKop, parseAmountKop } from './finance.js'
 import { calculateBudget, forecastPurchase } from './budget-rules.js'
-import { builtInCategories, categoryNameKey, resolveCategories } from './categories.js'
+import { categories as builtInCategories, categoryNameKey, resolveCategories } from './categories.js'
 import { loadState, saveState } from './storage.js'
 import { currentMonth, displayDate, expenseRows, localDate } from './components/budgetView.js'
 import BudgetSummary from './components/BudgetSummary'
