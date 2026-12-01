@@ -6,6 +6,22 @@
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%icons/apple-touch-icon.png" />
     <meta name="theme-color" content="#c5d6a5" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root { color-scheme: light dark; background: light-dark(#F5F5EC, #191E19); }
+      :root[data-theme="light"] { color-scheme: light; }
+      :root[data-theme="dark"] { color-scheme: dark; }
+    </style>
+    <script>
+      // Выбрать фон до первого кадра, включая запуск из кеша PWA.
+      try {
+        const mode = localStorage.getItem('plink.theme')
+        if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode
+      } catch {
+        // Без доступа к хранилищу CSS использует системную тему.
+      }
+      document.querySelector('meta[name="theme-color"]').content =
+        getComputedStyle(document.documentElement).backgroundColor
+    </script>
     <title>Plink</title>
   </head>
   <body>

@@ -1,19 +1,47 @@
 :root {
-  --ink: #173e34;
-  --muted: #53685f;
-  --paper: #f4f5ef;
-  --surface: #fff;
-  --soft: #eff4e9;
-  --line: #cfdacf;
-  --forest: #174536;
-  --lime: #dcf49b;
-  --focus: #2373bd;
-  --error: #922d2a;
-  font-family: Inter, "Segoe UI", sans-serif;
-  line-height: 1.5;
-  color: var(--ink);
-  background: var(--paper);
+  color-scheme: light dark;
+  --brand: light-dark(#839B69, #A8BF88);
+  --accent: light-dark(#C5D6A5, #D1E4B0);
+  --bg: light-dark(#F5F5EC, #191E19);
+  --surface: light-dark(#FFFDF8, #252D25);
+  --surface-soft: light-dark(#E5EBD9, #303B2E);
+  --text: light-dark(#303C2C, #EDF1E6);
+  --muted: light-dark(#687360, #A6B19E);
+  --muted-on-soft: light-dark(#586450, #A6B19E);
+  --error: light-dark(#B34F4F, #E99494);
+  --error-on-soft: light-dark(#963F40, #E99494);
+  --action-bg: light-dark(#C5D6A5, #405239);
+  --action-text: light-dark(#303C2C, #EDF1E6);
+  --action-hover: light-dark(#B8CC94, #475C3E);
+  --action-pressed: light-dark(#ABC286, #4C6242);
+  --border: light-dark(#727F69, #8F9F84);
+  --focus: light-dark(#526740, #D1E4B0);
+  --chart-fill: light-dark(#63794D, #A8BF88);
+  --warning: light-dark(#765527, #E8C999);
+  --success: light-dark(#456239, #BDD4A7);
+  --chart-track: var(--surface-soft);
+  --disabled-bg: var(--surface-soft);
+  --disabled-text: var(--muted-on-soft);
+  --shadow: light-dark(rgb(48 60 44 / 8%), rgb(0 0 0 / 18%));
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --font-ui: system-ui, sans-serif;
+  --font-display: Georgia, serif;
+  --motion: 120ms;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  font: 1rem/1.5 var(--font-ui);
+  color: var(--text);
+  background: var(--bg);
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) { :root { --motion: 0s; } }
 * { box-sizing: border-box; }
 body, h1, h2, p, dl, dd, ul { margin: 0; }
 button, input, select { font: inherit; }
