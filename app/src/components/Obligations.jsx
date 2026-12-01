@@ -3,22 +3,25 @@ import DraftFields from './DraftFields'
 import { displayDate } from './budgetView.js'
 import { money } from './money'
 
-function planStatus(plan, today, nextIncomeDate) {
-  if (plan.paidTransactionId !== null) return 'Оплачено'
+function planStatus(plan, today, nextIncomeDate, transactions) {
+  if (plan.paidTransactionId !== null) {
+    const payment = transactions.find(entry => entry.id === plan.paidTransactionId)
+    return payment ? 'Оплачено · ' + displayDate(payment.date) : 'Оплачено'
+  }
   const parts = []
-  if (nextIncomeDate) parts.push(plan.dueDate < nextIncomeDate ? 'В резерве' : 'На следующий период')
+  if (nextIncomeDate) parts.push(plan.dueDate < nextIncomeDate ? 'В резерве' : 'Вне текущего резерва')
   if (plan.dueDate < today) parts.push('Просрочен')
   return parts.length ? parts.join(' · ') : 'Запланировано'
 }
 
-export default function Obligations({ plans, categories, today, nextIncomeDate, onAdd, onPay, onCancel }) {
+export default function Obligations({ plans, transactions, categories, today, nextIncomeDate, onAdd, onPay, onCancel }) {
   const [message, setMessage] = useState('')
   return <section><h2>Обязательные платежи</h2>
     {plans.length === 0 && <p>Обязательных платежей пока нет.</p>}
     {plans.map(plan => <div className="plan" key={plan.id}>
       <div className="line"><strong>{plan.title}</strong><b>{money(plan.amountKop)}</b></div>
       <small>{categories.find(([id]) => id === plan.categoryId)?.[1]}</small>
-      <p>До {displayDate(plan.dueDate)} · {planStatus(plan, today, nextIncomeDate)}</p>
+      <p>До {displayDate(plan.dueDate)} · {planStatus(plan, today, nextIncomeDate, transactions)}</p>
       {plan.paidTransactionId === null && <div className="actions">
         <button onClick={() => setMessage(onPay(plan.id) ?? 'Платёж оплачен.')}>Оплатить</button>
         <button className="secondary" onClick={() => setMessage(onCancel(plan.id) ?? 'План отменён.')}>Отменить план</button>

@@ -1,3 +1,4 @@
+import PwaMenu from './components/PwaMenu'
 import Navigation from './components/Navigation'
 import { sections } from './components/sections'
 import ThemeSwitcher from "./components/ThemeSwitcher"
@@ -167,14 +168,8 @@ export default function App() {
     content = <>
       <div hidden={active !== 'home'}>
         <div className="home-grid">
-          <div className="stack">
-            <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
-              nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} />
-            <div className="quick-actions">
-              <button onClick={() => startOperation('income')}>+ Доход</button>
-              <button onClick={() => startOperation('expense')}>− Расход</button>
-            </div>
-          </div>
+          <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
+              nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onStartOperation={startOperation} />
           <div className="stack">
             <PurchaseForecast available={available} onForecast={price => forecastPurchase(input, parseAmountKop(price))} />
             <TransactionList entries={state.transactions} categories={categories} limit={3}
@@ -186,7 +181,7 @@ export default function App() {
         <TransactionForm type={type} onTypeChange={setType} onAddTransaction={addTransaction} categories={categories} today={today} />
       </div>
       <div hidden={active !== 'plans'}>
-        <Obligations plans={state.obligations} categories={categories.expense} today={today}
+        <Obligations plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
           nextIncomeDate={available ? state.nextIncomeDate : null} onAdd={addObligation}
           onPay={id => changeObligation(id, true)} onCancel={id => changeObligation(id, false)} />
       </div>
@@ -198,7 +193,7 @@ export default function App() {
   return <div className="shell">
     <Navigation active={active} onSelect={navigate} />
     <main>
-      <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span><ThemeSwitcher /></header>
+      <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span><ThemeSwitcher /><PwaMenu /></header>
       <h1 ref={heading} tabIndex={-1}>{sections.find(section => section.id === active).title}</h1>
       {content}
     </main>

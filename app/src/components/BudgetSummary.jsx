@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { displayDate } from './budgetView'
 import { money } from './money'
 
-export default function BudgetSummary({ budget, budgetError, balanceKop, nextIncomeDate, onSaveDate }) {
+export default function BudgetSummary({ budget, budgetError, balanceKop, nextIncomeDate, onSaveDate, onStartOperation }) {
   const [date, setDate] = useState(nextIncomeDate ?? '')
   const [message, setMessage] = useState('')
   const [editing, setEditing] = useState(false)
@@ -19,8 +19,8 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
     <dl>
       <div><dt>Остаток</dt><dd>{money(balanceKop)}</dd></div>
       {available && <>
-        <div><dt>На обязательные платежи</dt><dd>{money(budget.reserveKop)}</dd></div>
-        <div><dt>Свободно до поступления</dt><dd>{money(budget.freeKop)}</dd></div>
+        <div><dt>В резерве</dt><dd>{money(budget.reserveKop)}</dd></div>
+        <div><dt>Свободно</dt><dd>{money(budget.freeKop)}</dd></div>
         {budget.deficitKop > 0 && <div><dt>Не хватает</dt><dd>{money(budget.deficitKop)}</dd></div>}
       </>}
     </dl>
@@ -45,6 +45,10 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
         }} /></label><button>Применить дату</button>
       </form>}
       <small role="status">{message}</small>
+    </div>
+    <div className="quick-actions">
+      <button onClick={() => onStartOperation('income')}>+ Доход</button>
+      <button className="secondary" onClick={() => onStartOperation('expense')}>− Расход</button>
     </div>
   </section>
 }
