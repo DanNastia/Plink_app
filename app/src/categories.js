@@ -1,0 +1,25 @@
+export const categories = {
+  income: [
+    ['stipend', 'Стипендия'],
+    ['opening', 'Начальный остаток'],
+    ['salary', 'Зарплата и подработка'],
+    ['family', 'Помощь от семьи'],
+    ['income_gifts', 'Подарки'],
+    ['other_income', 'Прочие доходы'],
+  ],
+  expense: [
+    ['food', 'Продукты'],
+    ['home', 'ЖКХ'],
+    ['transport', 'Транспорт'],
+    ['eating_out', 'Еда вне дома'],
+    ['restaurants', 'Бары и рестораны'],
+    ['gifts', 'Подарки'],
+    ['health', 'Здоровье'],
+    ['clothing', 'Одежда'],
+    ['entertainment', 'Развлечения'],
+    ['education', 'Образование'],
+    ['subscriptions', 'Связь и подписки'],
+    ['household', 'Бытовые покупки'],
+    ['other', 'Прочее'],
+  ],
+}
