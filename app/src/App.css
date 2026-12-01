@@ -42,10 +42,21 @@ small { display: block; color: var(--muted); font-size: .875rem; }
 ul { list-style: none; padding: 0; }
 li { padding: var(--space-12) 0; border-top: 1px solid var(--border); }
 .input-error, small[role=status]:empty { display: none; }
-input:user-invalid + .input-error { display: block; }
+form:not([novalidate]) input:user-invalid + .input-error,
+.show-errors :invalid + .input-error { display: block; }
+.operation-success:not(:empty) {
+  padding: var(--space-12) var(--space-16);
+  border-inline-start: 4px solid var(--success);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  color: var(--success);
+  font-size: 1rem;
+  font-weight: 650;
+}
 .field-error, .input-error, [role=alert] { color: var(--error); }
 section.summary .field-error, .plan .field-error { color: var(--error-on-soft); }
-input:user-invalid, input[aria-invalid=true], select:user-invalid { border-color: var(--error); }
+form:not([novalidate]) :is(input, select):user-invalid,
+.show-errors :is(input, select):invalid, input[aria-invalid=true] { border-color: var(--error); }
 .shell { min-height: 100dvh; }
 .home-grid, .stack, .summary { display: grid; gap: var(--space-16); align-content: start; }
 .home-grid { align-items: start; }
