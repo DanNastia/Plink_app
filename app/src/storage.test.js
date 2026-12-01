@@ -209,3 +209,27 @@ test('ошибка сериализации или невалидный резу
     assert.equal(storage.writes.length, 0)
   }
 })
+
+test('новая категория сохраняется отдельно и связывает расход с обязательством после загрузки', () => {
+  const storage = memoryStorage(JSON.stringify(state()))
+  const customCategories = { income: [], expense: [['custom-coffee', 'Кофе']] }
+  const extended = { ...loadState(categories, storage), customCategories }
+  saveState(extended, categories, storage)
+  assert.deepEqual(loadState(categories, storage).transactions, state().transactions)
+  const updated = {
+    ...extended,
+    transactions: [...extended.transactions, { ...expense, id: 'coffee', categoryId: 'custom-coffee' }],
+    obligations: [...extended.obligations, { ...plan, id: 'coffee-plan', categoryId: 'custom-coffee', paidTransactionId: 'coffee' }],
+  }
+  saveState(updated, categories, storage)
+  assert.deepEqual(loadState(categories, storage), updated)
+  assert.throws(() => saveState({ ...updated, customCategories: { income: customCategories.expense, expense: [] } }, categories, storage))
+  assert.deepEqual(loadState(categories, storage), updated)
+})
+
+test('справочник отклоняет повтор встроенного названия и повреждённые записи', () => {
+  for (const entry of [['custom-test', 'продукты'], ['custom-test', ' '], ['food', 'Кофе'], null]) {
+    const original = state({ customCategories: { income: [], expense: [entry] } })
+    assert.throws(() => validateState(original, categories), TypeError)
+  }
+})

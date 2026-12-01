@@ -1,5 +1,7 @@
 import { calculateBalanceKop } from './finance.js'
 
+import { resolveCategories } from './categories.js'
+
 const STORAGE_KEY = 'plink.v1'
 
 export function createInitialState() {
@@ -36,8 +38,9 @@ export function validateState(state, categories) {
   if (!Array.isArray(categories?.income) || !Array.isArray(categories?.expense)) {
     throw new TypeError('Передайте справочник категорий доходов и расходов.')
   }
-  const incomeCategories = new Set(categories.income.map(([id]) => id))
-  const expenseCategories = new Set(categories.expense.map(([id]) => id))
+  const resolved = resolveCategories(categories, state.customCategories)
+  const incomeCategories = new Set(resolved.income.map(([id]) => id))
+  const expenseCategories = new Set(resolved.expense.map(([id]) => id))
   if (state.nextIncomeDate !== null) validateDate(state.nextIncomeDate, 'Дата поступления')
 
   const transactionsById = new Map()
