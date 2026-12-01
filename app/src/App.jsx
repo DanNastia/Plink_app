@@ -1,6 +1,5 @@
 import BudgetManagement from './components/BudgetManagement'
 import { newBudget } from './components/newBudget.js'
-import { categories } from './categories.js'
 import PwaMenu from './components/PwaMenu'
 import Navigation from './components/Navigation'
 import { sections } from './components/sections'
@@ -206,8 +205,7 @@ export default function App() {
         <BudgetManagement onReset={resetBudget} />
       </div>
       <div hidden={active !== 'operation'}>
-        <TransactionForm key={budgetVersion} type={type} onTypeChange={setType} onAddTransaction={addTransaction} categories={categories} today={today} />
-        <TransactionForm type={type} onTypeChange={setType} onAddTransaction={addTransaction} onAddCategory={addCategory} categories={categories} today={today} />
+        <TransactionForm key={budgetVersion} type={type} onTypeChange={setType} onAddTransaction={addTransaction} onAddCategory={addCategory} categories={categories} today={today} />
       </div>
       <div hidden={active !== 'plans'}>
         <Obligations key={budgetVersion} plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}

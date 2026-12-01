@@ -54,10 +54,10 @@ small { display: block; color: var(--muted); font-size: .875rem; }
 ul { list-style: none; padding: 0; }
 li { padding: var(--space-12) 0; border-top: 1px solid var(--border); }
 .fields { align-items: start; }
-.input-error { visibility: hidden; }
+.input-error { display: none; }
 small[role=status]:empty { display: none; }
 form:not([novalidate]) :user-invalid + .input-error,
-.show-errors :invalid + .input-error { visibility: visible; }
+.show-errors :invalid + .input-error { display: block; }
 .operation-success:not(:empty) {
   padding: var(--space-12) var(--space-16);
   border-inline-start: 4px solid var(--success);
