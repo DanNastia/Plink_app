@@ -202,10 +202,10 @@ export default function App() {
               onHistory={() => navigate('history')} />
           </div>
         </div>
-        <BudgetManagement onReset={resetBudget} />
       </div>
       <div hidden={active !== 'operation'}>
         <TransactionForm key={budgetVersion} type={type} onTypeChange={setType} onAddTransaction={addTransaction} onAddCategory={addCategory} categories={categories} today={today} />
+        <BudgetManagement onReset={resetBudget} />
       </div>
       <div hidden={active !== 'plans'}>
         <Obligations key={budgetVersion} plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}

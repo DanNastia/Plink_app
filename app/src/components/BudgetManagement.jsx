@@ -34,9 +34,8 @@ export default function BudgetManagement({ onReset }) {
     setNotice('Новый бюджет успешно создан')
   }
 
-  return <section className="budget-management">
-    <h2>Управление бюджетом</h2>
-    <button className="secondary" onClick={open}>Начать заново</button>
+  return <div className="budget-management">
+    <button className="reset-link" aria-haspopup="dialog" onClick={open}>Начать бюджет заново</button>
     <small role="status">{notice}</small>
     <dialog ref={dialog} aria-labelledby="reset-title" aria-describedby="reset-warning">
       <form onSubmit={submit}>
@@ -58,5 +57,5 @@ export default function BudgetManagement({ onReset }) {
         <button type="button" className="secondary" onClick={() => dialog.current.close()}>Отмена</button>
       </form>
     </dialog>
-  </section>
+  </div>
 }
