@@ -1,3 +1,4 @@
+import ThemeSwitcher from "./components/ThemeSwitcher"
 import { useEffect, useRef, useState } from 'react'
 import { calculateBalanceKop, parseAmountKop } from './finance.js'
 import { calculateBudget, forecastPurchase } from './budget-rules.js'
@@ -152,7 +153,7 @@ export default function App() {
   }
 
   return <main lang="ru">
-    <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span></header>
+    <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span><ThemeSwitcher /></header>
     <h1>Мой бюджет</h1>
     {content}
   </main>
