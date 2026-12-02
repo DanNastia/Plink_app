@@ -136,3 +136,32 @@ header { border-color: var(--surface-soft); }
 .budget-management dialog h2 { margin: 0; }
 .reset-confirm { display: flex; align-items: center; min-height: 44px; gap: var(--space-8); }
 .reset-confirm input { width: 1.25rem; min-height: 1.25rem; flex: none; }
+
+/* Лёгкие элементы шапки сохраняют полную область нажатия. */
+.theme-switcher select, .app-menu summary {
+  width: auto;
+  border: 0;
+  background: transparent;
+  padding-inline: var(--space-8);
+  color: var(--text);
+  font-size: .875rem;
+  font-weight: 400;
+}
+.theme-switcher label { position: relative; }
+.theme-switcher select { appearance: none; padding-inline-end: 1.75rem; }
+.theme-switcher label::after, .app-menu summary::after {
+  content: "";
+  width: .38rem;
+  height: .38rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.theme-switcher label::after { position: absolute; right: .75rem; top: calc(50% - .25rem); }
+.app-menu summary { display: inline-flex; align-items: center; gap: var(--space-8); }
+.app-menu summary::-webkit-details-marker { display: none; }
+.app-menu[open] summary::after { transform: rotate(225deg); }
+@media (hover: hover) {
+  .theme-switcher select:hover, .app-menu summary:hover { background: var(--surface-soft); }
+}
