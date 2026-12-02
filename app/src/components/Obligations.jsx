@@ -23,8 +23,8 @@ export default function Obligations({ plans, transactions, categories, today, ne
       <small>{categories.find(([id]) => id === plan.categoryId)?.[1]}</small>
       <p>До {displayDate(plan.dueDate)} · {planStatus(plan, today, nextIncomeDate, transactions)}</p>
       {plan.paidTransactionId === null && <div className="actions">
-        <button onClick={() => setMessage(onPay(plan.id) ?? 'Платёж оплачен.')}>Оплатить</button>
-        <button className="secondary" onClick={() => setMessage(onCancel(plan.id) ?? 'План отменён.')}>Отменить план</button>
+        <button onClick={async () => setMessage(await onPay(plan.id) ?? 'Платёж оплачен.')}>Оплатить</button>
+        <button className="secondary" onClick={async () => setMessage(await onCancel(plan.id) ?? 'План отменён.')}>Отменить план</button>
       </div>}
     </div>)}
     <small role="status">{message}</small>

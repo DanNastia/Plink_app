@@ -2,7 +2,7 @@ import { calculateBalanceKop } from './finance.js'
 
 import { resolveCategories } from './categories.js'
 
-const STORAGE_KEY = 'plink.v1'
+export const STORAGE_KEY = 'plink.v1'
 
 export function createInitialState() {
   return { transactions: [], obligations: [], nextIncomeDate: null }
@@ -37,6 +37,9 @@ export function validateState(state, categories) {
   }
   if (!Array.isArray(categories?.income) || !Array.isArray(categories?.expense)) {
     throw new TypeError('Передайте справочник категорий доходов и расходов.')
+  }
+  if (state.budgetId !== undefined && !isNonEmptyString(state.budgetId)) {
+    throw new TypeError('Некорректный идентификатор бюджета.')
   }
   const resolved = resolveCategories(categories, state.customCategories)
   const incomeCategories = new Set(resolved.income.map(([id]) => id))
@@ -115,16 +118,22 @@ export function loadState(categories, storage) {
   return readExisting(categories, storage).state
 }
 
-export function saveState(state, categories, storage) {
-  // Проверяем текущую запись перед каждой попыткой, включая запись без предыдущего loadState.
-  const existing = readExisting(categories, storage)
-  validateState(state, categories)
-  try {
-    const serialized = JSON.stringify(state)
-    // Проверяем JSON, который действительно попадёт в хранилище, в том числе после toJSON.
-    validateState(JSON.parse(serialized), categories)
-    existing.storage.setItem(STORAGE_KEY, serialized)
-  } catch (cause) {
-    throw storageError('write_failed', 'Не удалось сохранить данные Plink.', cause)
+export async function updateState(change, categories, storage, locks = globalThis.navigator?.locks) {
+  if (!locks?.request) {
+    throw new Error('Безопасная запись недоступна. Откройте Plink по HTTPS в браузере с поддержкой Web Locks.')
   }
+  return locks.request(STORAGE_KEY, async () => {
+    const existing = readExisting(categories, storage)
+    const next = change(existing.state)
+    validateState(next, categories)
+    try {
+      const serialized = JSON.stringify(next)
+      const persisted = JSON.parse(serialized)
+      validateState(persisted, categories)
+      existing.storage.setItem(STORAGE_KEY, serialized)
+      return persisted
+    } catch (cause) {
+      throw storageError('write_failed', 'Не удалось сохранить данные Plink.', cause)
+    }
+  })
 }

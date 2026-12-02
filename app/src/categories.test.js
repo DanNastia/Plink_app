@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { categories } from './categories.js'
-import { validateState, loadState, saveState } from './storage.js'
+import { validateState, loadState, updateState } from './storage.js'
 import { expenseRows } from './components/budgetView.js'
 import { calculateBalanceKop } from './finance.js'
 
@@ -22,11 +22,11 @@ test('Прежние категории и ссылки на оплаченны�
   const state = { transactions, obligations: expenses.map(plan), nextIncomeDate: null }
   assert.deepEqual(loadState(categories, memory(state)), state)
 })
-test('Все категории проходят запись, чтение, расчёт баланса и месячных долей', () => {
+test('Все категории проходят запись, чтение, расчёт баланса и месячных долей', async () => {
   const transactions = Object.entries(categories).flatMap(([type, rows]) => rows.map(([id]) => entry(type, id)))
   const state = { transactions, obligations: categories.expense.map(([id]) => plan(id)), nextIncomeDate: null }
   const store = memory({ transactions: [], obligations: [], nextIncomeDate: null })
-  saveState(state, categories, store)
+  await updateState(() => state, categories, store)
   assert.deepEqual(loadState(categories, store), state)
   assert.equal(calculateBalanceKop(transactions), -700)
   const rows = expenseRows(transactions, categories.expense, date)

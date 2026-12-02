@@ -26,8 +26,8 @@ export default function DraftFields({ categories, today, type, onAddCategory, on
     if (!categories.some(([id]) => id === categoryId)) setCategory('')
   }
 
-  function finishCategory() {
-    const { id, error } = onAddCategory(type, categoryDraft)
+  async function finishCategory() {
+    const { id, error } = await onAddCategory(type, categoryDraft)
     if (error) {
       setCategoryError(error)
       return
@@ -40,7 +40,7 @@ export default function DraftFields({ categories, today, type, onAddCategory, on
   return <form noValidate={!isPlan} className={attempted ? 'show-errors' : undefined} onChange={() => {
     setFeedback('')
     setSaveError('')
-  }} onSubmit={event => {
+  }} onSubmit={async event => {
     event.preventDefault()
     if (editingCategory) return
     if (!isPlan && !event.currentTarget.checkValidity()) {
@@ -51,7 +51,7 @@ export default function DraftFields({ categories, today, type, onAddCategory, on
     const fields = isPlan
       ? { title: text.trim(), rawAmount: amount, categoryId, dueDate: date }
       : { type, rawAmount: amount, categoryId, date, comment: text }
-    const error = onSubmitDraft(fields)
+    const error = await onSubmitDraft(fields)
     if (error != null) {
       setFeedback('')
       setSaveError(error || 'Не удалось сохранить запись.')

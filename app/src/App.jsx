@@ -8,7 +8,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { calculateBalanceKop, parseAmountKop } from './finance.js'
 import { calculateBudget, forecastPurchase } from './budget-rules.js'
 import { categories as builtInCategories, categoryNameKey, resolveCategories } from './categories.js'
-import { loadState, saveState } from './storage.js'
+import { loadState, updateState, STORAGE_KEY } from './storage.js'
 import { currentMonth, displayDate, expenseRows, localDate } from './components/budgetView.js'
 import BudgetSummary from './components/BudgetSummary'
 import TransactionForm from './components/TransactionForm'
@@ -61,7 +61,21 @@ function useToday() {
 
 export default function App() {
   const [{ state, readError }, setSession] = useState(readInitialState)
-  const saved = useRef(state)
+  const [draftBudgetId, setDraftBudgetId] = useState(state?.budgetId)
+  const writing = useRef(false)
+  const [pending, setPending] = useState(false)
+  useEffect(() => {
+    function refresh() {
+      const latest = readInitialState()
+      setSession(previous => latest.readError ? { ...previous, readError: latest.readError } : latest)
+    }
+    function onStorage(event) {
+      if (event.storageArea === window.localStorage && (event.key === STORAGE_KEY || event.key === null)) refresh()
+    }
+    window.addEventListener('storage', onStorage)
+    refresh()
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
   const today = useToday()
 
   const [active, setActive] = useState('home')
@@ -91,33 +105,46 @@ export default function App() {
     navigate('operation')
   }
 
-  function commit(change) {
+  async function commit(change, reset = false) {
+    if (writing.current) return 'Дождитесь завершения сохранения.'
+    writing.current = true
+    setPending(true)
     try {
-      const actionDate = localDate()
-      const next = change(saved.current, actionDate)
-      calculateBudget(budgetInput(next, actionDate))
-      saveState(next, builtInCategories)
-      saved.current = next
+      const next = await updateState(previous => {
+        if (previous.budgetId !== draftBudgetId) {
+          throw new Error('В другой вкладке начат новый бюджет. Проверьте черновик перед повтором.')
+        }
+        const date = localDate()
+        const candidate = change(previous, date)
+        calculateBudget(budgetInput(candidate, date))
+        return candidate
+      }, builtInCategories)
       setSession({ state: next, readError: null })
+      if (reset) setDraftBudgetId(next.budgetId)
       return null
     } catch (error) {
       return error.message
+    } finally {
+      writing.current = false
+      setPending(false)
     }
   }
 
-  function addCategory(type, rawName) {
+  async function addCategory(type, rawName) {
     const name = rawName.trim()
     if (!name) return { error: 'Введите название категории.' }
-    const custom = saved.current.customCategories ?? { income: [], expense: [] }
-    const list = resolveCategories(builtInCategories, custom)[type]
-    const existing = list.find(([, title]) => categoryNameKey(title) === categoryNameKey(name))
-    if (existing) return { id: existing[0] }
-
-    const id = 'custom-' + crypto.randomUUID()
-    const error = commit(previous => ({
-      ...previous,
-      customCategories: { ...custom, [type]: [...custom[type], [id, name]] },
-    }))
+    let id
+    const error = await commit(previous => {
+      const custom = previous.customCategories ?? { income: [], expense: [] }
+      const list = resolveCategories(builtInCategories, custom)[type]
+      const existing = list.find(([, title]) => categoryNameKey(title) === categoryNameKey(name))
+      if (existing) {
+        id = existing[0]
+        return previous
+      }
+      id = 'custom-' + crypto.randomUUID()
+      return { ...previous, customCategories: { ...custom, [type]: [...custom[type], [id, name]] } }
+    })
     return error ? { error } : { id }
   }
 
@@ -160,8 +187,8 @@ export default function App() {
     })
   }
 
-  function resetBudget(amount) {
-    const error = commit((_, date) => newBudget(amount, date))
+  async function resetBudget(amount) {
+    const error = await commit((_, date) => ({ ...newBudget(amount, date), budgetId: crypto.randomUUID() }), true)
     if (error === null) {
       setBudgetVersion(version => version + 1)
       setType('expense')
@@ -178,7 +205,7 @@ export default function App() {
   }
 
   let content
-  if (readError) {
+  if (!state) {
     content = <p role="alert">Не удалось прочитать сохранённые данные. {readError}</p>
   } else {
     const categories = resolveCategories(builtInCategories, state.customCategories)
@@ -219,9 +246,14 @@ export default function App() {
 
   return <div className="shell">
     <Navigation active={active} onSelect={navigate} />
-    <main>
+    <main inert={pending} aria-busy={pending}>
       <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span><ThemeSwitcher /><PwaMenu /></header>
       <h1 ref={heading} tabIndex={-1}>{sections.find(section => section.id === active).title}</h1>
+      {state && readError && <p role="alert">{readError}</p>}
+      {state && state.budgetId !== draftBudgetId && <div role="alert">
+        В другой вкладке начат новый бюджет. Проверьте черновики перед сохранением.
+        <button onClick={() => setDraftBudgetId(state.budgetId)}>Продолжить с новым бюджетом</button>
+      </div>}
       {content}
     </main>
   </div>

@@ -3,6 +3,7 @@ import { openingAmount } from './newBudget.js'
 
 export default function BudgetManagement({ onReset }) {
   const dialog = useRef(null)
+  const [pending, setPending] = useState(false)
   const [amount, setAmount] = useState('')
   const [confirmed, setConfirmed] = useState(false)
   const [error, setError] = useState('')
@@ -22,10 +23,12 @@ export default function BudgetManagement({ onReset }) {
     dialog.current.showModal()
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
-    if (invalid || !confirmed) return
-    const failure = onReset(amount)
+    if (pending || invalid || !confirmed) return
+    setPending(true)
+    const failure = await onReset(amount)
+    setPending(false)
     if (failure) {
       setError(failure)
       return
@@ -37,7 +40,7 @@ export default function BudgetManagement({ onReset }) {
   return <div className="budget-management">
     <button className="reset-link" aria-haspopup="dialog" onClick={open}>Начать бюджет заново</button>
     <small role="status">{notice}</small>
-    <dialog ref={dialog} aria-labelledby="reset-title" aria-describedby="reset-warning">
+    <dialog inert={pending} onCancel={event => { if (pending) event.preventDefault() }} ref={dialog} aria-labelledby="reset-title" aria-describedby="reset-warning">
       <form onSubmit={submit}>
         <h2 id="reset-title">Начать бюджет заново?</h2>
         <p id="reset-warning">Все доходы, расходы и обязательные платежи будут удалены. Отменить это действие нельзя</p>
