@@ -103,15 +103,20 @@ function readExisting(categories, storage) {
   } catch (cause) {
     throw storageError('read_failed', 'Не удалось прочитать данные Plink.', cause)
   }
-  if (raw === null) return { storage, state: createInitialState() }
+  if (raw === null) return { storage, saved: false, state: createInitialState() }
 
   try {
     const state = JSON.parse(raw)
     validateState(state, categories)
-    return { storage, state }
+    return { storage, saved: true, state }
   } catch (cause) {
     throw storageError('invalid_saved_state', 'Сохранение Plink повреждено.', cause)
   }
+}
+
+export function loadBudgetSession(categories, storage) {
+  const { state, saved } = readExisting(categories, storage)
+  return { state, saved }
 }
 
 export function loadState(categories, storage) {
