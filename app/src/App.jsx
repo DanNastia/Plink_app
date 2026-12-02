@@ -1,3 +1,4 @@
+import WelcomeScreen from './components/WelcomeScreen'
 import BudgetManagement from './components/BudgetManagement'
 import { newBudget } from './components/newBudget.js'
 import PwaMenu from './components/PwaMenu'
@@ -8,7 +9,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { calculateBalanceKop, parseAmountKop } from './finance.js'
 import { calculateBudget, forecastPurchase } from './budget-rules.js'
 import { categories as builtInCategories, categoryNameKey, resolveCategories } from './categories.js'
-import { loadState, updateState, STORAGE_KEY } from './storage.js'
+import { loadBudgetSession, updateState, STORAGE_KEY } from './storage.js'
 import { currentMonth, displayDate, expenseRows, localDate } from './components/budgetView.js'
 import BudgetSummary from './components/BudgetSummary'
 import TransactionForm from './components/TransactionForm'
@@ -18,9 +19,19 @@ import ExpenseChart from './components/ExpenseChart'
 import TransactionList from './components/TransactionList'
 import './App.css'
 
+const welcomeKey = 'plink.welcomeSeen.v1'
+
+function readWelcomeSeen() {
+  try {
+    return window.localStorage.getItem(welcomeKey) === '1'
+  } catch {
+    return false
+  }
+}
+
 function readInitialState() {
   try {
-    return { state: loadState(builtInCategories), readError: null }
+    return { ...loadBudgetSession(builtInCategories), readError: null }
   } catch (error) {
     return { state: null, readError: error.message }
   }
@@ -60,7 +71,9 @@ function useToday() {
 }
 
 export default function App() {
-  const [{ state, readError }, setSession] = useState(readInitialState)
+  const [{ state, saved, readError }, setSession] = useState(readInitialState)
+  const [welcomeSeen, setWelcomeSeen] = useState(readWelcomeSeen)
+  const showWelcome = Boolean(state && !saved && !readError && !welcomeSeen)
   const [draftBudgetId, setDraftBudgetId] = useState(state?.budgetId)
   const writing = useRef(false)
   const [pending, setPending] = useState(false)
@@ -98,7 +111,7 @@ export default function App() {
       window.scrollTo(0, positions.current[active] ?? 0)
       navigating.current = false
     }
-  }, [active])
+  }, [active, showWelcome])
 
   function startOperation(value) {
     setType(value)
@@ -119,7 +132,7 @@ export default function App() {
         calculateBudget(budgetInput(candidate, date))
         return candidate
       }, builtInCategories)
-      setSession({ state: next, readError: null })
+      setSession({ state: next, saved: true, readError: null })
       if (reset) setDraftBudgetId(next.budgetId)
       return null
     } catch (error) {
@@ -203,6 +216,16 @@ export default function App() {
       return { ...previous, nextIncomeDate: date }
     })
   }
+
+  if (showWelcome) return <WelcomeScreen onStart={() => {
+    try {
+      window.localStorage.setItem(welcomeKey, '1')
+    } catch {
+      // При отказе записи отметка продолжает действовать в текущем сеансе.
+    }
+    navigating.current = true
+    setWelcomeSeen(true)
+  }} />
 
   let content
   if (!state) {

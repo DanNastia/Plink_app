@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createInitialState, loadState, updateState, validateState } from './storage.js'
+import { createInitialState, loadBudgetSession, loadState, updateState, validateState } from './storage.js'
 
 const key = 'plink.v1'
 const categories = { income: [['stipend', 'Стипендия']], expense: [['food', 'Продукты'], ['home', 'ЖКХ']] }
@@ -37,6 +37,12 @@ test('первый запуск возвращает пустое состоян
   assert.deepEqual(loadState(categories, storage), { transactions: [], obligations: [], nextIncomeDate: null })
   assert.equal(storage.raw, null)
   assert.equal(storage.writes.length, 0)
+})
+
+test('приветствие различает первый запуск и сохранённый пустой бюджет', () => {
+  const empty = createInitialState()
+  assert.deepEqual(loadBudgetSession(categories, memoryStorage()), { state: empty, saved: false })
+  assert.deepEqual(loadBudgetSession(categories, memoryStorage(JSON.stringify(empty))), { state: empty, saved: true })
 })
 
 test('пустые состояния имеют независимые массивы', () => {

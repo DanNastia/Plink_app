@@ -1,3 +1,4 @@
+import ContextHint from './ContextHint'
 import { useState } from 'react'
 import { displayDate } from './budgetView'
 import { money } from './money'
@@ -10,7 +11,9 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
 
   return <section className="summary" aria-label="Сводка бюджета">
     <div className="limit">
-      <h2>Доступно в день</h2>
+      <h2>Доступно в день <ContextHint label="Как рассчитывается дневной бюджет?">
+          Plink вычитает из баланса резерв на платежи и распределяет доступные деньги по дням до следующего поступления
+        </ContextHint></h2>
       {available ? <>
         <strong>{money(budget.dailyLimitKop)}</strong>
         <small>Дней до поступления · {budget.days}</small>
@@ -19,13 +22,17 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
     <dl>
       <div><dt>Остаток</dt><dd>{money(balanceKop)}</dd></div>
       {available && <>
-        <div><dt>В резерве</dt><dd>{money(budget.reserveKop)}</dd></div>
+        <div><dt>В резерве <ContextHint label="Как рассчитывается резерв?">
+          Сюда входят неоплаченные платежи со сроком раньше следующего поступления, в том числе просроченные
+        </ContextHint></dt><dd>{money(budget.reserveKop)}</dd></div>
         <div><dt>Свободно</dt><dd>{money(budget.freeKop)}</dd></div>
         {budget.deficitKop > 0 && <div><dt>Не хватает</dt><dd>{money(budget.deficitKop)}</dd></div>}
       </>}
     </dl>
     <div className="date-area">
-      <small>Следующее поступление</small>
+      <small>Следующее поступление <ContextHint label="Зачем указывать дату следующего поступления?">
+          Укажи, когда ожидаешь следующий доход. По этой дате Plink рассчитает, на сколько дней распределить деньги
+        </ContextHint></small>
       <div className="line"><strong>{nextIncomeDate ? displayDate(nextIncomeDate) : 'Дата не указана'}</strong>
         <button className="secondary" aria-expanded={editing} onClick={() => {
           setDate(nextIncomeDate ?? '')

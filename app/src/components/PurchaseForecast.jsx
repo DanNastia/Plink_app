@@ -1,3 +1,4 @@
+import ContextHint from './ContextHint'
 import { useState } from 'react'
 import { money } from './money'
 
@@ -24,7 +25,9 @@ export default function PurchaseForecast({ available, onForecast }) {
     setEdited(false)
   }
 
-  return <section><h2>Прогноз покупки</h2>
+  return <section><h2>Прогноз покупки <ContextHint label="Как работает прогноз покупки?">
+          Введи цену, чтобы увидеть, как покупка повлияет на дневной бюджет. Деньги останутся на балансе, а запись в журнале не появится
+        </ContextHint></h2>
     <button disabled={!available} aria-expanded={showForecast} onClick={toggle}>{showForecast ? 'Закрыть' : 'Проверить покупку'}</button>
     {!available && <p>Прогноз доступен после выбора будущей даты поступления.</p>}
     {showForecast && <div className="forecast">
@@ -34,7 +37,9 @@ export default function PurchaseForecast({ available, onForecast }) {
           setEdited(true)
           setEmptyError(false)
           setPrice(event.target.value)
-        }} onBlur={() => setEmptyError(edited && !price)} /></label>
+        }} onBlur={event => {
+          if (!event.relatedTarget?.closest('.hint-button')) setEmptyError(edited && !price)
+        }} /></label>
       {errorMessage && <p className="field-error" id="price-error">{errorMessage}</p>}
       {result && <dl>{[['Сейчас', result.before], ['После покупки', result.after]].map(([label, values]) =>
         <div key={label}><dt>{label}</dt><dd>{money(values.dailyLimitKop)} в день</dd><small>Дефицит {money(values.deficitKop)}</small></div>)}</dl>}
