@@ -131,8 +131,8 @@ header { border-color: var(--surface-soft); }
 .budget-management { margin-top: var(--space-4); }
 .budget-management .reset-link { background: transparent; border: 0; color: var(--muted); font-size: .875rem; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; min-height: 44px; }
 .budget-management .reset-link:hover { color: var(--text); }
-.budget-management dialog { width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text); padding: var(--space-24); }
-.budget-management dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.budget-management dialog, .user-guide { width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text); padding: var(--space-24); }
+.budget-management dialog::backdrop, .user-guide::backdrop { background: rgb(0 0 0 / 45%); }
 .budget-management dialog h2 { margin: 0; }
 .reset-confirm { display: flex; align-items: center; min-height: 44px; gap: var(--space-8); }
 .reset-confirm input { width: 1.25rem; min-height: 1.25rem; flex: none; }
@@ -209,3 +209,12 @@ header { border-color: var(--surface-soft); }
   font: 400 1rem/1.5 var(--font-ui);
   overflow-wrap: anywhere;
 }
+
+.guide-trigger { padding-inline: var(--space-8); font-size: .875rem; }
+dialog.user-guide { width: min(36rem, calc(100% - 2rem)); overscroll-behavior: contain; }
+.user-guide h2 { margin: 0; }
+.user-guide ol { padding-inline-start: 1.5rem; }
+.user-guide li { display: list-item; padding: 0; border: 0; }
+.user-guide li + li { margin-top: var(--space-12); }
+.user-guide h3 { margin: 0; font-size: 1rem; }
+.user-guide button { margin-top: var(--space-16); }

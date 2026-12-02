@@ -1,3 +1,4 @@
+import UserGuide from './components/UserGuide'
 import WelcomeScreen from './components/WelcomeScreen'
 import BudgetManagement from './components/BudgetManagement'
 import { newBudget } from './components/newBudget.js'
@@ -270,7 +271,7 @@ export default function App() {
   return <div className="shell">
     <Navigation active={active} onSelect={navigate} />
     <main inert={pending} aria-busy={pending}>
-      <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span><ThemeSwitcher /><PwaMenu /></header>
+      <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span><ThemeSwitcher /><UserGuide /><PwaMenu /></header>
       <h1 ref={heading} tabIndex={-1}>{sections.find(section => section.id === active).title}</h1>
       {state && readError && <p role="alert">{readError}</p>}
       {state && state.budgetId !== draftBudgetId && <div role="alert">
