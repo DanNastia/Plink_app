@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createInitialState, loadState, saveState, validateState } from './storage.js'
+import { createInitialState, loadState, updateState, validateState } from './storage.js'
 
 const key = 'plink.v1'
 const categories = { income: [['stipend', 'Стипендия']], expense: [['food', 'Продукты'], ['home', 'ЖКХ']] }
@@ -46,11 +46,11 @@ test('пустые состояния имеют независимые масс
   assert.deepEqual(createInitialState(), { transactions: [], obligations: [], nextIncomeDate: null })
 })
 
-test('одна запись восстанавливает доход, расход, план и дату полностью', () => {
+test('одна запись восстанавливает доход, расход, план и дату полностью', async () => {
   const storage = memoryStorage()
   const original = state()
   assert.equal(validateState(original, categories), undefined)
-  assert.equal(saveState(original, categories, storage), undefined)
+  assert.deepEqual(await updateState(() => original, categories, storage), original)
   assert.deepEqual(storage.writes, [{ name: key, value: JSON.stringify(original) }])
   assert.deepEqual(loadState(categories, memoryStorage(storage.raw)), original)
 })
@@ -67,7 +67,7 @@ test('повреждённый JSON сообщает об ошибке и сох
   assert.equal(storage.writes.length, 0)
 })
 
-test('некорректная структура отклоняется при загрузке и сохранении', () => {
+test('некорректная структура отклоняется при загрузке и сохранении', async () => {
   const invalidStates = [
     null, [], {}, state({ obligations: {} }), state({ nextIncomeDate: undefined }),
     state({ transactions: [null] }), state({ obligations: [null] }),
@@ -76,7 +76,7 @@ test('некорректная структура отклоняется при 
   for (const invalid of invalidStates) {
     assert.throws(() => loadState(categories, memoryStorage(JSON.stringify(invalid))), { code: 'invalid_saved_state' })
     const target = memoryStorage()
-    assert.throws(() => saveState(invalid, categories, target), TypeError)
+    await assert.rejects(updateState(() => invalid, categories, target), TypeError)
     assert.equal(target.writes.length, 0)
   }
 })
@@ -142,88 +142,88 @@ test('расход может подтверждать оплату только
   assert.throws(() => validateState(state({ obligations: [paid, { ...paid, id: 'p2' }] }), categories), TypeError)
 })
 
-test('ошибка чтения блокирует и загрузку, и попытку записи', () => {
+test('ошибка чтения блокирует и загрузку, и попытку записи', async () => {
   const raw = JSON.stringify(state())
   const storage = memoryStorage(raw)
   storage.readError = new Error('Хранилище заблокировано')
   assert.throws(() => loadState(categories, storage), { code: 'read_failed', cause: storage.readError })
-  assert.throws(() => saveState(createInitialState(), categories, storage), { code: 'read_failed' })
+  await assert.rejects(updateState(() => createInitialState(), categories, storage), { code: 'read_failed' })
   assert.equal(storage.raw, raw)
   assert.equal(storage.writes.length, 0)
 })
 
-test('ошибка записи сохраняет прежние данные и позволяет повторить попытку', () => {
+test('ошибка записи сохраняет прежние данные и позволяет повторить попытку', async () => {
   const original = state()
   const storage = memoryStorage(JSON.stringify(original))
   const next = state({ nextIncomeDate: null })
   storage.writeError = new Error('QuotaExceededError')
-  assert.throws(() => saveState(next, categories, storage), { code: 'write_failed', cause: storage.writeError })
+  await assert.rejects(updateState(() => next, categories, storage), { code: 'write_failed', cause: storage.writeError })
   assert.deepEqual(loadState(categories, storage), original)
   assert.equal(storage.writes.length, 0)
   storage.writeError = null
-  saveState(next, categories, storage)
+  await updateState(() => next, categories, storage)
   assert.deepEqual(loadState(categories, storage), next)
 })
 
-test('повреждённую запись нельзя перезаписать даже без предварительной загрузки', () => {
+test('повреждённую запись нельзя перезаписать даже без предварительной загрузки', async () => {
   for (const raw of ['{bad', '{"transactions":[]}', JSON.stringify(state({ obligations: [{ ...plan, paidTransactionId: 'missing' }] }))]) {
     const storage = memoryStorage(raw)
-    assert.throws(() => saveState(createInitialState(), categories, storage), { code: 'invalid_saved_state' })
+    await assert.rejects(updateState(() => createInitialState(), categories, storage), { code: 'invalid_saved_state' })
     assert.equal(storage.raw, raw)
     assert.equal(storage.writes.length, 0)
   }
 })
 
-test('после успешной загрузки запись блокируется, если сохранение успело повредиться', () => {
+test('после успешной загрузки запись блокируется, если сохранение успело повредиться', async () => {
   const storage = memoryStorage(JSON.stringify(state()))
   const original = loadState(categories, storage)
   storage.raw = 'broken'
-  assert.throws(() => saveState(original, categories, storage), { code: 'invalid_saved_state' })
+  await assert.rejects(updateState(() => original, categories, storage), { code: 'invalid_saved_state' })
   assert.equal(storage.raw, 'broken')
   assert.equal(storage.writes.length, 0)
 })
 
-test('расход и ссылка на оплату сохраняются вместе, одним вызовом setItem', () => {
+test('расход и ссылка на оплату сохраняются вместе, одним вызовом setItem', async () => {
   const original = state({ transactions: [income] })
   const storage = memoryStorage(JSON.stringify(original))
   const paid = state({ obligations: [{ ...plan, paidTransactionId: expense.id }] })
   storage.writeError = new Error('Нет места')
-  assert.throws(() => saveState(paid, categories, storage), { code: 'write_failed' })
+  await assert.rejects(updateState(() => paid, categories, storage), { code: 'write_failed' })
   assert.deepEqual(loadState(categories, storage), original)
 
   storage.writeError = null
-  saveState(paid, categories, storage)
+  await updateState(() => paid, categories, storage)
   assert.equal(storage.writes.length, 1)
   assert.deepEqual(loadState(categories, memoryStorage(storage.writes[0].value)), paid)
 })
 
-test('ошибка сериализации или невалидный результат toJSON не заменяет сохранение', () => {
+test('ошибка сериализации или невалидный результат toJSON не заменяет сохранение', async () => {
   const raw = JSON.stringify(state())
   const storage = memoryStorage(raw)
   const circular = state()
   circular.extra = circular
 
   for (const next of [circular, { ...state(), toJSON: () => ({}) }]) {
-    assert.throws(() => saveState(next, categories, storage), { code: 'write_failed' })
+    await assert.rejects(updateState(() => next, categories, storage), { code: 'write_failed' })
     assert.equal(storage.raw, raw)
     assert.equal(storage.writes.length, 0)
   }
 })
 
-test('новая категория сохраняется отдельно и связывает расход с обязательством после загрузки', () => {
+test('новая категория сохраняется отдельно и связывает расход с обязательством после загрузки', async () => {
   const storage = memoryStorage(JSON.stringify(state()))
   const customCategories = { income: [], expense: [['custom-coffee', 'Кофе']] }
   const extended = { ...loadState(categories, storage), customCategories }
-  saveState(extended, categories, storage)
+  await updateState(() => extended, categories, storage)
   assert.deepEqual(loadState(categories, storage).transactions, state().transactions)
   const updated = {
     ...extended,
     transactions: [...extended.transactions, { ...expense, id: 'coffee', categoryId: 'custom-coffee' }],
     obligations: [...extended.obligations, { ...plan, id: 'coffee-plan', categoryId: 'custom-coffee', paidTransactionId: 'coffee' }],
   }
-  saveState(updated, categories, storage)
+  await updateState(() => updated, categories, storage)
   assert.deepEqual(loadState(categories, storage), updated)
-  assert.throws(() => saveState({ ...updated, customCategories: { income: customCategories.expense, expense: [] } }, categories, storage))
+  await assert.rejects(updateState(() => ({ ...updated, customCategories: { income: customCategories.expense, expense: [] } }), categories, storage))
   assert.deepEqual(loadState(categories, storage), updated)
 })
 
@@ -232,4 +232,21 @@ test('справочник отклоняет повтор встроенног�
     const original = state({ customCategories: { income: [], expense: [entry] } })
     assert.throws(() => validateState(original, categories), TypeError)
   }
+})
+
+test('FIN-01: обе вкладки добавляют расход к одному доходу', async () => {
+  const storage = memoryStorage(JSON.stringify(state({ transactions: [income], obligations: [] })))
+  const append = (id, amountKop) => updateState(current => ({
+    ...current,
+    transactions: [...current.transactions, { ...expense, id, amountKop }],
+  }), categories, storage)
+  await Promise.all([append('A', 10000), append('B', 5000)])
+  assert.deepEqual(loadState(categories, storage).transactions.map(t => [t.id, t.amountKop]),
+    [['t1', 100000], ['A', 10000], ['B', 5000]])
+})
+
+test('без Web Locks запись и действие не выполняются', async () => {
+  const storage = memoryStorage()
+  await assert.rejects(updateState(() => assert.fail(), categories, storage, null), /Web Locks/)
+  assert.equal(storage.raw, null)
 })

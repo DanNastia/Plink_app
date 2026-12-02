@@ -33,9 +33,9 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
           setMessage('')
         }}>{editing ? 'Закрыть' : 'Изменить'}</button>
       </div>
-      {editing && <form onSubmit={event => {
+      {editing && <form onSubmit={async event => {
         event.preventDefault()
-        const error = onSaveDate(date)
+        const error = await onSaveDate(date)
         setMessage(error ?? 'Дата сохранена.')
         if (!error) setEditing(false)
       }}>

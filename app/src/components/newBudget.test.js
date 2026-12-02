@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { newBudget } from './newBudget.js'
-import { loadState, saveState } from '../storage.js'
+import { loadState, updateState } from '../storage.js'
 import { calculateBalanceKop } from '../finance.js'
 import { categories } from '../categories.js'
 
@@ -18,17 +18,17 @@ test('Положительный остаток создаёт один дохо
   assert.deepEqual(newBudget('0,00', date), { transactions: [], obligations: [], nextIncomeDate: null })
 })
 
-test('Сброс заменяет только финансовую запись после успешного сохранения', () => {
+test('Сброс заменяет только финансовую запись после успешного сохранения', async () => {
   const old = newBudget('100', date)
   old.nextIncomeDate = '2026-12-10'
   old.obligations.push({ id: 'p', title: 'Жильё', categoryId: 'home', amountKop: 3000, dueDate: date, paidTransactionId: null })
   const values = new Map([['plink.v1', JSON.stringify(old)], ['plink.theme', 'dark']])
   const storage = { getItem: key => values.get(key), setItem() { throw Error('quota') } }
   const next = newBudget('15.5', date)
-  assert.throws(() => saveState(next, categories, storage))
+  await assert.rejects(updateState(() => next, categories, storage))
   assert.deepEqual(loadState(categories, storage), old)
   storage.setItem = (key, value) => values.set(key, value)
-  saveState(next, categories, storage)
+  await updateState(() => next, categories, storage)
   assert.deepEqual(loadState(categories, storage), next)
   assert.equal(values.get('plink.theme'), 'dark')
 })
