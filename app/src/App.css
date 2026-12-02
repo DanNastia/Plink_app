@@ -128,7 +128,9 @@ header { border-color: var(--surface-soft); }
   .theme-switcher { margin-left: auto; }
 }
 
-.budget-management { margin-top: var(--space-24); }
+.budget-management { margin-top: var(--space-4); }
+.budget-management .reset-link { background: transparent; border: 0; color: var(--muted); font-size: .875rem; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; min-height: 44px; }
+.budget-management .reset-link:hover { color: var(--text); }
 .budget-management dialog { width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text); padding: var(--space-24); }
 .budget-management dialog::backdrop { background: rgb(0 0 0 / 45%); }
 .budget-management dialog h2 { margin: 0; }
