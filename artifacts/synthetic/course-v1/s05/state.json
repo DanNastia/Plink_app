@@ -1,0 +1,199 @@
+{
+  "transactions": [
+    {
+      "type": "income",
+      "categoryId": "salary",
+      "amountKop": 300000,
+      "date": "2026-10-01",
+      "comment": "",
+      "id": "s05-t01"
+    },
+    {
+      "type": "expense",
+      "categoryId": "health",
+      "amountKop": 13545,
+      "date": "2026-10-08",
+      "comment": "",
+      "id": "s05-t02"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 6455,
+      "date": "2026-10-14",
+      "comment": "",
+      "id": "s05-t03"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 21000,
+      "date": "2026-10-21",
+      "comment": "",
+      "id": "s05-t04"
+    },
+    {
+      "type": "expense",
+      "categoryId": "other",
+      "amountKop": 9000,
+      "date": "2026-10-28",
+      "comment": "",
+      "id": "s05-t05"
+    },
+    {
+      "type": "expense",
+      "categoryId": "health",
+      "amountKop": 17832,
+      "date": "2026-11-02",
+      "comment": "",
+      "id": "s05-t06"
+    },
+    {
+      "type": "income",
+      "categoryId": "stipend",
+      "amountKop": 240000,
+      "date": "2026-11-03",
+      "comment": "",
+      "id": "s05-t07"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 12168,
+      "date": "2026-11-04",
+      "comment": "",
+      "id": "s05-t08"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 31000,
+      "date": "2026-11-06",
+      "comment": "",
+      "id": "s05-t09"
+    },
+    {
+      "type": "expense",
+      "categoryId": "other",
+      "amountKop": 19000,
+      "date": "2026-11-08",
+      "comment": "",
+      "id": "s05-t10"
+    },
+    {
+      "type": "expense",
+      "categoryId": "health",
+      "amountKop": 42000,
+      "date": "2026-11-10",
+      "comment": "",
+      "id": "s05-t11"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 8000,
+      "date": "2026-11-12",
+      "comment": "",
+      "id": "s05-t12"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 26575,
+      "date": "2026-11-14",
+      "comment": "",
+      "id": "s05-t13"
+    },
+    {
+      "type": "income",
+      "categoryId": "family",
+      "amountKop": 70000,
+      "date": "2026-11-15",
+      "comment": "",
+      "id": "s05-t14"
+    },
+    {
+      "type": "expense",
+      "categoryId": "other",
+      "amountKop": 13425,
+      "date": "2026-11-16",
+      "comment": "",
+      "id": "s05-t15"
+    },
+    {
+      "type": "expense",
+      "categoryId": "health",
+      "amountKop": 35000,
+      "date": "2026-11-18",
+      "comment": "",
+      "id": "s05-t16"
+    },
+    {
+      "type": "expense",
+      "categoryId": "health",
+      "amountKop": 40000,
+      "date": "2026-11-19",
+      "comment": "Лекарства",
+      "id": "s05-t17"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 15000,
+      "date": "2026-11-20",
+      "comment": "",
+      "id": "s05-t18"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 27500,
+      "date": "2026-11-22",
+      "comment": "",
+      "id": "s05-t19"
+    },
+    {
+      "type": "expense",
+      "categoryId": "other",
+      "amountKop": 22500,
+      "date": "2026-11-24",
+      "comment": "",
+      "id": "s05-t20"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "s05-p01",
+      "title": "Лекарства",
+      "categoryId": "health",
+      "amountKop": 40000,
+      "dueDate": "2026-11-19",
+      "paidTransactionId": "s05-t17"
+    },
+    {
+      "id": "s05-p02",
+      "title": "Коммунальный счёт",
+      "categoryId": "home",
+      "amountKop": 150000,
+      "dueDate": "2026-11-23",
+      "paidTransactionId": null
+    },
+    {
+      "id": "s05-p03",
+      "title": "Лечение",
+      "categoryId": "health",
+      "amountKop": 250000,
+      "dueDate": "2026-11-26",
+      "paidTransactionId": null
+    },
+    {
+      "id": "s05-p04",
+      "title": "Учебники",
+      "categoryId": "education",
+      "amountKop": 80000,
+      "dueDate": "2026-12-05",
+      "paidTransactionId": null
+    }
+  ],
+  "nextIncomeDate": "2026-12-05"
+}

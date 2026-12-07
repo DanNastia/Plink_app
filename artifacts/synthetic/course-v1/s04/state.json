@@ -1,0 +1,208 @@
+{
+  "transactions": [
+    {
+      "type": "income",
+      "categoryId": "family",
+      "amountKop": 250000,
+      "date": "2026-10-01",
+      "comment": "",
+      "id": "s04-t01"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 13545,
+      "date": "2026-10-08",
+      "comment": "",
+      "id": "s04-t02"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 6455,
+      "date": "2026-10-14",
+      "comment": "",
+      "id": "s04-t03"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 21000,
+      "date": "2026-10-21",
+      "comment": "",
+      "id": "s04-t04"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-print",
+      "amountKop": 9000,
+      "date": "2026-10-28",
+      "comment": "",
+      "id": "s04-t05"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 17832,
+      "date": "2026-11-02",
+      "comment": "",
+      "id": "s04-t06"
+    },
+    {
+      "type": "income",
+      "categoryId": "stipend",
+      "amountKop": 230000,
+      "date": "2026-11-03",
+      "comment": "",
+      "id": "s04-t07"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 12168,
+      "date": "2026-11-04",
+      "comment": "",
+      "id": "s04-t08"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 31000,
+      "date": "2026-11-06",
+      "comment": "",
+      "id": "s04-t09"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-print",
+      "amountKop": 19000,
+      "date": "2026-11-08",
+      "comment": "",
+      "id": "s04-t10"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 42000,
+      "date": "2026-11-10",
+      "comment": "",
+      "id": "s04-t11"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 8000,
+      "date": "2026-11-12",
+      "comment": "",
+      "id": "s04-t12"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 26575,
+      "date": "2026-11-14",
+      "comment": "",
+      "id": "s04-t13"
+    },
+    {
+      "type": "income",
+      "categoryId": "income_gifts",
+      "amountKop": 50000,
+      "date": "2026-11-15",
+      "comment": "",
+      "id": "s04-t14"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-print",
+      "amountKop": 13425,
+      "date": "2026-11-16",
+      "comment": "",
+      "id": "s04-t15"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 35000,
+      "date": "2026-11-18",
+      "comment": "",
+      "id": "s04-t16"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 30000,
+      "date": "2026-11-19",
+      "comment": "Материалы",
+      "id": "s04-t17"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 15000,
+      "date": "2026-11-20",
+      "comment": "",
+      "id": "s04-t18"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 27500,
+      "date": "2026-11-22",
+      "comment": "",
+      "id": "s04-t19"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-print",
+      "amountKop": 22500,
+      "date": "2026-11-24",
+      "comment": "",
+      "id": "s04-t20"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "s04-p01",
+      "title": "Материалы",
+      "categoryId": "education",
+      "amountKop": 30000,
+      "dueDate": "2026-11-19",
+      "paidTransactionId": "s04-t17"
+    },
+    {
+      "id": "s04-p02",
+      "title": "Печать",
+      "categoryId": "custom-print",
+      "amountKop": 20000,
+      "dueDate": "2026-11-23",
+      "paidTransactionId": null
+    },
+    {
+      "id": "s04-p03",
+      "title": "Билет",
+      "categoryId": "transport",
+      "amountKop": 40000,
+      "dueDate": "2026-11-26",
+      "paidTransactionId": null
+    },
+    {
+      "id": "s04-p04",
+      "title": "Связь",
+      "categoryId": "subscriptions",
+      "amountKop": 35000,
+      "dueDate": "2026-12-01",
+      "paidTransactionId": null
+    }
+  ],
+  "nextIncomeDate": "2026-12-01",
+  "customCategories": {
+    "income": [],
+    "expense": [
+      [
+        "custom-print",
+        "Печать чертежей"
+      ]
+    ]
+  }
+}

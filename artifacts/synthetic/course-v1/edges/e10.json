@@ -1,0 +1,17 @@
+{
+  "id": "e10",
+  "today": "2026-11-25",
+  "input": [
+    "1,234",
+    "12,34"
+  ],
+  "action": "parseAmountKop",
+  "expected": [
+    {
+      "error": "TypeError"
+    },
+    {
+      "amountKop": 1234
+    }
+  ]
+}

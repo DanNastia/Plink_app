@@ -1,0 +1,24 @@
+{
+  "id": "e07",
+  "today": "2026-11-25",
+  "input": {
+    "transactions": [
+      {
+        "id": "food",
+        "type": "expense",
+        "categoryId": "food",
+        "amountKop": 5000,
+        "date": "2026-11-25",
+        "comment": ""
+      }
+    ],
+    "obligations": [],
+    "nextIncomeDate": "2026-11-26"
+  },
+  "action": "budget",
+  "expected": {
+    "balanceKop": -5000,
+    "dailyLimitKop": 0,
+    "deficitKop": 5000
+  }
+}

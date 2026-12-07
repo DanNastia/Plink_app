@@ -1,0 +1,208 @@
+{
+  "transactions": [
+    {
+      "type": "income",
+      "categoryId": "family",
+      "amountKop": 850000,
+      "date": "2026-10-01",
+      "comment": "",
+      "id": "s01-t01"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 13545,
+      "date": "2026-10-08",
+      "comment": "",
+      "id": "s01-t02"
+    },
+    {
+      "type": "expense",
+      "categoryId": "eating_out",
+      "amountKop": 6455,
+      "date": "2026-10-14",
+      "comment": "",
+      "id": "s01-t03"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-art",
+      "amountKop": 21000,
+      "date": "2026-10-21",
+      "comment": "",
+      "id": "s01-t04"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 9000,
+      "date": "2026-10-28",
+      "comment": "",
+      "id": "s01-t05"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 17832,
+      "date": "2026-11-02",
+      "comment": "",
+      "id": "s01-t06"
+    },
+    {
+      "type": "income",
+      "categoryId": "stipend",
+      "amountKop": 640000,
+      "date": "2026-11-03",
+      "comment": "",
+      "id": "s01-t07"
+    },
+    {
+      "type": "expense",
+      "categoryId": "eating_out",
+      "amountKop": 12168,
+      "date": "2026-11-04",
+      "comment": "",
+      "id": "s01-t08"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-art",
+      "amountKop": 31000,
+      "date": "2026-11-06",
+      "comment": "",
+      "id": "s01-t09"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 19000,
+      "date": "2026-11-08",
+      "comment": "",
+      "id": "s01-t10"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 42000,
+      "date": "2026-11-10",
+      "comment": "",
+      "id": "s01-t11"
+    },
+    {
+      "type": "expense",
+      "categoryId": "eating_out",
+      "amountKop": 8000,
+      "date": "2026-11-12",
+      "comment": "",
+      "id": "s01-t12"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-art",
+      "amountKop": 26575,
+      "date": "2026-11-14",
+      "comment": "",
+      "id": "s01-t13"
+    },
+    {
+      "type": "income",
+      "categoryId": "income_gifts",
+      "amountKop": 180000,
+      "date": "2026-11-15",
+      "comment": "",
+      "id": "s01-t14"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 13425,
+      "date": "2026-11-16",
+      "comment": "",
+      "id": "s01-t15"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 35000,
+      "date": "2026-11-18",
+      "comment": "",
+      "id": "s01-t16"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 50000,
+      "date": "2026-11-19",
+      "comment": "Практикум",
+      "id": "s01-t17"
+    },
+    {
+      "type": "expense",
+      "categoryId": "eating_out",
+      "amountKop": 15000,
+      "date": "2026-11-20",
+      "comment": "",
+      "id": "s01-t18"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-art",
+      "amountKop": 27500,
+      "date": "2026-11-22",
+      "comment": "",
+      "id": "s01-t19"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 22500,
+      "date": "2026-11-24",
+      "comment": "",
+      "id": "s01-t20"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "s01-p01",
+      "title": "Практикум",
+      "categoryId": "education",
+      "amountKop": 50000,
+      "dueDate": "2026-11-19",
+      "paidTransactionId": "s01-t17"
+    },
+    {
+      "id": "s01-p02",
+      "title": "Взнос мастерской",
+      "categoryId": "custom-art",
+      "amountKop": 100000,
+      "dueDate": "2026-11-23",
+      "paidTransactionId": null
+    },
+    {
+      "id": "s01-p03",
+      "title": "Занятия",
+      "categoryId": "education",
+      "amountKop": 300000,
+      "dueDate": "2026-11-26",
+      "paidTransactionId": null
+    },
+    {
+      "id": "s01-p04",
+      "title": "Связь",
+      "categoryId": "subscriptions",
+      "amountKop": 40000,
+      "dueDate": "2026-12-15",
+      "paidTransactionId": null
+    }
+  ],
+  "nextIncomeDate": "2026-12-15",
+  "customCategories": {
+    "income": [],
+    "expense": [
+      [
+        "custom-art",
+        "Мастерская"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "e08",
+  "today": "2026-11-25",
+  "input": {
+    "transactions": [
+      {
+        "id": "a",
+        "type": "expense",
+        "categoryId": "food",
+        "amountKop": 3000,
+        "date": "2026-11-25",
+        "comment": ""
+      },
+      {
+        "id": "b",
+        "type": "expense",
+        "categoryId": "transport",
+        "amountKop": 7000,
+        "date": "2026-11-25",
+        "comment": ""
+      },
+      {
+        "id": "c",
+        "type": "expense",
+        "categoryId": "food",
+        "amountKop": 9000,
+        "date": "2026-10-31",
+        "comment": ""
+      }
+    ],
+    "obligations": [],
+    "nextIncomeDate": "2026-11-26"
+  },
+  "action": "statistics",
+  "expected": {
+    "food": 30,
+    "transport": 70
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "transactions": [
+    {
+      "type": "income",
+      "categoryId": "family",
+      "amountKop": 1300000,
+      "date": "2026-10-01",
+      "comment": "",
+      "id": "s02-t01"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 27090,
+      "date": "2026-10-08",
+      "comment": "",
+      "id": "s02-t02"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-laundry",
+      "amountKop": 12910,
+      "date": "2026-10-14",
+      "comment": "",
+      "id": "s02-t03"
+    },
+    {
+      "type": "expense",
+      "categoryId": "household",
+      "amountKop": 42000,
+      "date": "2026-10-21",
+      "comment": "",
+      "id": "s02-t04"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 18000,
+      "date": "2026-10-28",
+      "comment": "",
+      "id": "s02-t05"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 35664,
+      "date": "2026-11-02",
+      "comment": "",
+      "id": "s02-t06"
+    },
+    {
+      "type": "income",
+      "categoryId": "stipend",
+      "amountKop": 800000,
+      "date": "2026-11-03",
+      "comment": "",
+      "id": "s02-t07"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-laundry",
+      "amountKop": 24336,
+      "date": "2026-11-04",
+      "comment": "",
+      "id": "s02-t08"
+    },
+    {
+      "type": "expense",
+      "categoryId": "household",
+      "amountKop": 62000,
+      "date": "2026-11-06",
+      "comment": "",
+      "id": "s02-t09"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 38000,
+      "date": "2026-11-08",
+      "comment": "",
+      "id": "s02-t10"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 84000,
+      "date": "2026-11-10",
+      "comment": "",
+      "id": "s02-t11"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-laundry",
+      "amountKop": 16000,
+      "date": "2026-11-12",
+      "comment": "",
+      "id": "s02-t12"
+    },
+    {
+      "type": "expense",
+      "categoryId": "household",
+      "amountKop": 53150,
+      "date": "2026-11-14",
+      "comment": "",
+      "id": "s02-t13"
+    },
+    {
+      "type": "income",
+      "categoryId": "salary",
+      "amountKop": 500000,
+      "date": "2026-11-15",
+      "comment": "",
+      "id": "s02-t14"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 26850,
+      "date": "2026-11-16",
+      "comment": "",
+      "id": "s02-t15"
+    },
+    {
+      "type": "expense",
+      "categoryId": "food",
+      "amountKop": 70000,
+      "date": "2026-11-18",
+      "comment": "",
+      "id": "s02-t16"
+    },
+    {
+      "type": "expense",
+      "categoryId": "education",
+      "amountKop": 110000,
+      "date": "2026-11-19",
+      "comment": "Учебники",
+      "id": "s02-t17"
+    },
+    {
+      "type": "expense",
+      "categoryId": "custom-laundry",
+      "amountKop": 30000,
+      "date": "2026-11-20",
+      "comment": "",
+      "id": "s02-t18"
+    },
+    {
+      "type": "expense",
+      "categoryId": "household",
+      "amountKop": 55000,
+      "date": "2026-11-22",
+      "comment": "",
+      "id": "s02-t19"
+    },
+    {
+      "type": "expense",
+      "categoryId": "transport",
+      "amountKop": 45000,
+      "date": "2026-11-24",
+      "comment": "",
+      "id": "s02-t20"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "s02-p01",
+      "title": "Учебники",
+      "categoryId": "education",
+      "amountKop": 110000,
+      "dueDate": "2026-11-19",
+      "paidTransactionId": "s02-t17"
+    },
+    {
+      "id": "s02-p02",
+      "title": "Коммунальный счёт",
+      "categoryId": "home",
+      "amountKop": 150000,
+      "dueDate": "2026-11-23",
+      "paidTransactionId": null
+    },
+    {
+      "id": "s02-p03",
+      "title": "Общежитие",
+      "categoryId": "home",
+      "amountKop": 700000,
+      "dueDate": "2026-11-26",
+      "paidTransactionId": null
+    },
+    {
+      "id": "s02-p04",
+      "title": "Стирка",
+      "categoryId": "custom-laundry",
+      "amountKop": 20000,
+      "dueDate": "2026-12-20",
+      "paidTransactionId": null
+    }
+  ],
+  "nextIncomeDate": "2026-12-20",
+  "customCategories": {
+    "income": [],
+    "expense": [
+      [
+        "custom-laundry",
+        "Прачечная"
+      ]
+    ]
+  }
+}
