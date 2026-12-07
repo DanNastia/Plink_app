@@ -1,0 +1,23 @@
+{
+  "id": "e02",
+  "today": "2026-11-25",
+  "input": {
+    "transactions": [
+      {
+        "id": "opening",
+        "type": "income",
+        "categoryId": "opening",
+        "amountKop": 10000,
+        "date": "2026-11-25",
+        "comment": ""
+      }
+    ],
+    "obligations": [],
+    "nextIncomeDate": "2026-11-24"
+  },
+  "action": "forecast",
+  "expected": {
+    "purchaseKop": 100,
+    "status": "unavailable"
+  }
+}

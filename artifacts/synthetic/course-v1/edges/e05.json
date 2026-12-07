@@ -1,0 +1,40 @@
+{
+  "id": "e05",
+  "today": "2026-11-25",
+  "input": {
+    "transactions": [
+      {
+        "id": "opening",
+        "type": "income",
+        "categoryId": "opening",
+        "amountKop": 10000,
+        "date": "2026-11-25",
+        "comment": ""
+      }
+    ],
+    "obligations": [
+      {
+        "id": "p1",
+        "title": "План p1",
+        "categoryId": "home",
+        "amountKop": 4000,
+        "dueDate": "2026-11-24",
+        "paidTransactionId": null
+      },
+      {
+        "id": "p2",
+        "title": "План p2",
+        "categoryId": "home",
+        "amountKop": 6000,
+        "dueDate": "2026-11-26",
+        "paidTransactionId": null
+      }
+    ],
+    "nextIncomeDate": "2026-11-26"
+  },
+  "action": "budget",
+  "expected": {
+    "reserveKop": 4000,
+    "dailyLimitKop": 6000
+  }
+}

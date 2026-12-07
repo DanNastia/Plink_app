@@ -1,0 +1,12 @@
+{
+  "scenarioId": "s06",
+  "today": "2026-11-25",
+  "balanceKop": 0,
+  "purchaseKop": null,
+  "budget": {
+    "status": "unavailable"
+  },
+  "forecast": null,
+  "monthExpenses": [],
+  "monthTotalKop": 0
+}

@@ -1,0 +1,52 @@
+{
+  "scenarioId": "s04",
+  "today": "2026-11-25",
+  "balanceKop": 180000,
+  "purchaseKop": 90000,
+  "budget": {
+    "status": "available",
+    "days": 6,
+    "reserveKop": 60000,
+    "freeKop": 120000,
+    "dailyLimitKop": 20000,
+    "deficitKop": 0
+  },
+  "forecast": {
+    "status": "available",
+    "before": {
+      "status": "available",
+      "days": 6,
+      "reserveKop": 60000,
+      "freeKop": 120000,
+      "dailyLimitKop": 20000,
+      "deficitKop": 0
+    },
+    "after": {
+      "status": "available",
+      "days": 6,
+      "reserveKop": 60000,
+      "freeKop": 30000,
+      "dailyLimitKop": 5000,
+      "deficitKop": 0
+    }
+  },
+  "monthExpenses": [
+    [
+      "food",
+      94832
+    ],
+    [
+      "transport",
+      35168
+    ],
+    [
+      "education",
+      115075
+    ],
+    [
+      "custom-print",
+      54925
+    ]
+  ],
+  "monthTotalKop": 300000
+}

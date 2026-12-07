@@ -1,0 +1,22 @@
+{
+  "id": "e09",
+  "today": "2026-11-25",
+  "input": {
+    "transactions": [
+      {
+        "id": "x",
+        "type": "expense",
+        "categoryId": "custom-missing",
+        "amountKop": 100,
+        "date": "2026-11-25",
+        "comment": ""
+      }
+    ],
+    "obligations": [],
+    "nextIncomeDate": "2026-11-26"
+  },
+  "action": "validateState",
+  "expected": {
+    "error": "TypeError"
+  }
+}
