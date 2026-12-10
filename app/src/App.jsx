@@ -1,3 +1,4 @@
+import CoinMascot from './components/CoinMascot'
 import UserGuide from './components/UserGuide'
 import WelcomeScreen from './components/WelcomeScreen'
 import BudgetManagement from './components/BudgetManagement'
@@ -244,6 +245,7 @@ export default function App() {
     const available = budget?.status === 'available'
     content = <>
       <div hidden={active !== 'home'}>
+        <p className="home-greeting"><CoinMascot mood="neutral" /> Привет!</p>
         <div className="home-grid" key={budgetVersion}>
           <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
               nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onStartOperation={startOperation} />
