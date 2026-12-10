@@ -31,7 +31,7 @@ section { min-width: 0; background: var(--surface); border-radius: var(--radius-
 .brand-group { display: grid; gap: 0; }
 .brand-group small { max-width: 22ch; font-size: .8rem; }
 dd, b { font-weight: 650; }
-.fields, .forecast dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
 form, .forecast, label { display: grid; gap: var(--space-12); }
 form, form label { grid-template-columns: minmax(0, 1fr); }
 input[type="date"] { max-inline-size: 100%; }
@@ -63,8 +63,8 @@ button:disabled { background: var(--disabled-bg); color: var(--disabled-text); c
 }
 button:enabled:active, summary:active { background: var(--action-pressed); color: var(--action-text); }
 small { display: block; color: var(--muted); font-size: .875rem; }
-.summary small, .plan small, .forecast dl small { color: var(--muted-on-soft); }
-.plan, .forecast dl > div { background: var(--surface-soft); border-radius: var(--radius-control); padding: var(--space-16); }
+.summary small, .plan small { color: var(--muted-on-soft); }
+.plan { background: var(--surface-soft); border-radius: var(--radius-control); padding: var(--space-16); }
 .plan p, .forecast, details form, .chart-row, summary, .plan + .plan, .switch + form { margin-top: var(--space-12); }
 .actions { justify-content: flex-start; margin-top: var(--space-16); flex-wrap: wrap; }
 .track { height: 10px; background: var(--chart-track); border-radius: var(--radius-control); margin-top: var(--space-8); overflow: hidden; }
@@ -125,7 +125,6 @@ input, select, button { scroll-margin-block: var(--space-12); }
 }
 @media (min-width: 600px) {
   .fields, .home-grid .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .forecast dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
   section { padding: var(--space-24); }
   main { padding-inline: max(var(--space-24), env(safe-area-inset-left)) max(var(--space-24), env(safe-area-inset-right)); }
 }
@@ -198,6 +197,22 @@ li { border-color: color-mix(in srgb, var(--border) 30%, transparent); }
 .welcome-mark .brand { margin-right: 0; }
 .welcome section { background: var(--surface-soft); box-shadow: none; }
 .home-greeting { color: var(--muted); margin-bottom: var(--space-16); }
+.purchase-forecast h2 { margin-bottom: 0; }
+.forecast-intro, .forecast-note { color: var(--muted); font-size: .9rem; }
+.forecast-intro { margin-bottom: var(--space-16); }
+.purchase-forecast > .forecast-note { margin-top: var(--space-12); }
+.forecast { border-top: 1px solid var(--surface-neutral); padding-top: var(--space-16); }
+.forecast-results:empty { margin-block: calc(var(--space-12) / -2); }
+.forecast dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-8); }
+.forecast dl > div { min-width: 0; padding: var(--space-16); border-radius: 16px; background: var(--surface-neutral); }
+.forecast dl > div + div { background: var(--surface-soft); }
+.forecast dt { font-weight: 600; }
+.forecast dd { font-weight: 400; }
+.forecast dd strong { display: block; margin-top: var(--space-8); font: 2rem/1.15 var(--font-display); }
+.forecast dd span, .forecast dd small { font-size: .875rem; color: var(--muted-on-soft); }
+.forecast dd small { margin-top: var(--space-12); }
+.forecast dd .forecast-warning { color: var(--error-on-soft); font-weight: 650; }
+.forecast-warning svg { vertical-align: -.15em; margin-inline-end: 4px; }
 .forecast-coin { vertical-align: middle; margin-inline-end: var(--space-8); }
 .welcome h1 { margin-top: var(--space-16); }
 .welcome h2 { margin: var(--space-24) 0 var(--space-8); }
