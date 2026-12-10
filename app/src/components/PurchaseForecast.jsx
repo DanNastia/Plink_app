@@ -1,3 +1,4 @@
+import CoinMascot from './CoinMascot'
 import ContextHint from './ContextHint'
 import { useState } from 'react'
 import { money } from './money'
@@ -25,7 +26,7 @@ export default function PurchaseForecast({ available, onForecast }) {
     setEdited(false)
   }
 
-  return <section><h2>Прогноз покупки <ContextHint label="Как работает прогноз покупки?">
+  return <section><h2>{showForecast && <CoinMascot mood="thinking" size={32} className="forecast-coin" />}А если купить? <ContextHint label="Как работает прогноз покупки?">
           Введи цену, чтобы увидеть, как покупка повлияет на дневной бюджет. Деньги останутся на балансе, а запись в журнале не появится
         </ContextHint></h2>
     <button disabled={!available} aria-expanded={showForecast} onClick={toggle}>{showForecast ? 'Закрыть' : 'Проверить покупку'}</button>

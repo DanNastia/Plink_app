@@ -1,5 +1,8 @@
 :root {
   color-scheme: light dark;
+  --coin: #F9D77F;
+  --coin-ink: #604718;
+  --coin-limbs: light-dark(var(--coin-ink), var(--coin));
   --brand: light-dark(#839B69, #A8BF88);
   --accent: light-dark(#C5D6A5, #D1E4B0);
   --bg: light-dark(#F5F5EC, #191E19);
