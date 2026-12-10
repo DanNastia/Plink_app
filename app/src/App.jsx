@@ -245,10 +245,10 @@ export default function App() {
     const available = budget?.status === 'available'
     content = <>
       <div hidden={active !== 'home'}>
-        <p className="home-greeting"><CoinMascot mood="neutral" /> Привет!</p>
+        <p className="home-greeting"><CoinMascot mood="neutral" /><span><b>Привет!</b> Спланируем твой день?</span></p>
         <div className="home-grid" key={budgetVersion}>
           <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
-              nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onStartOperation={startOperation} />
+              nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onStartOperation={startOperation} onOpenOperation={() => navigate('operation')} />
           <div className="stack">
             <PurchaseForecast available={available} onForecast={price => forecastPurchase(input, parseAmountKop(price))} />
             <TransactionList entries={state.transactions} categories={categories} limit={3}
@@ -273,7 +273,7 @@ export default function App() {
   return <div className="shell">
     <Navigation active={active} onSelect={navigate} />
     <main inert={pending} aria-busy={pending}>
-      <header><span className="brand">plink<span>.</span></span><span>{displayDate(today)}</span><ThemeSwitcher /><UserGuide /><PwaMenu /></header>
+      <header><div className="brand-group"><span className="brand">plink<span>.</span></span><small>не дай своей монетке убежать</small></div><span>{displayDate(today)}</span><ThemeSwitcher /><UserGuide /><PwaMenu /></header>
       <h1 ref={heading} tabIndex={-1}>{sections.find(section => section.id === active).title}</h1>
       {state && readError && <p role="alert">{readError}</p>}
       {state && state.budgetId !== draftBudgetId && <div role="alert">
