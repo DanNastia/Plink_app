@@ -38,6 +38,7 @@ async def submit(page, income=False):
 async def setup(browser):
     context = await browser.new_context(viewport={"width": 360, "height": 800})
     a = await open_tab(context)
+    await button(a, "Начать пользоваться").click()
     await draft(a, 1000, "Доход", income=True)
     await submit(a, income=True)
     await a.reload()
