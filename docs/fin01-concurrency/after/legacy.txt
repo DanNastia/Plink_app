@@ -1,0 +1,2 @@
+156.0.8078.79 legacy without checksum PASS {'transactions': [{'type': 'income', 'date': '2026-01-01', 'id': 'legacy', 'categoryId': 'stipend', 'amountKop': 100000, 'comment': 'Доход'}, {'type': 'expense', 'categoryId': 'food', 'date': '2026-12-11', 'comment': 'А', 'id': 'be17a3ec-ea12-45bd-8928-0a92a3843d4f', 'amountKop': 10000}], 'obligations': [], 'nextIncomeDate': None}
+unavailable IndexedDB PASS
