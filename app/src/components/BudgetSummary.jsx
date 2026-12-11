@@ -28,20 +28,22 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
 
   return <section className="summary" aria-label="Сводка бюджета">
     <div className="limit">
-      <h2>Можно потратить сегодня <ContextHint label="Как рассчитывается дневной бюджет?">
-        Plink вычитает из баланса резерв на платежи и распределяет доступные деньги по дням до следующего поступления
-      </ContextHint></h2>
-      {available ? <>
-        <strong className="daily-amount">{money(budget.dailyLimitKop)}</strong>
-        <div className="free-share">
-          <div className="share-label"><span>Свободно <b>{money(budget.freeKop)}</b></span>
-            {share !== null && <span>{Math.round(share)}%</span>}
+      <div className="limit-main">
+        <h2>Можно потратить сегодня <ContextHint label="Как рассчитывается дневной бюджет?">
+          Plink вычитает из баланса резерв на платежи и распределяет доступные деньги по дням до следующего поступления
+        </ContextHint></h2>
+        {available ? <>
+          <strong className="daily-amount">{money(budget.dailyLimitKop)}</strong>
+          <div className="free-share">
+            <div className="share-label"><span>Свободно <b>{money(budget.freeKop)}</b></span>
+              {share !== null && <span>{Math.round(share)}%</span>}
+            </div>
+            {share !== null && <div className="share-track" aria-hidden="true"><i style={{ width: share + '%' }} /></div>}
+            <small>{share === null ? 'Доля не определена' : 'Доля баланса после вычета резерва'}</small>
+            {budget.deficitKop > 0 && <p className="shortfall">Не хватает <b>{money(budget.deficitKop)}</b></p>}
           </div>
-          {share !== null && <div className="share-track" aria-hidden="true"><i style={{ width: share + '%' }} /></div>}
-          <small>{share === null ? 'Доля не определена' : 'Доля баланса после вычета резерва'}</small>
-          {budget.deficitKop > 0 && <p className="shortfall">Не хватает <b>{money(budget.deficitKop)}</b></p>}
-        </div>
-      </> : <p>{budgetError ?? 'Укажите будущую дату поступления.'}</p>}
+        </> : <p>{budgetError ?? 'Укажите будущую дату поступления.'}</p>}
+      </div>
       <div className="date-area">
         <div className="date-label"><MetricIcon type="days" /><span>До поступления{available && <> · <b>{budget.days} дн.</b></>}</span> <ContextHint label="Зачем указывать дату следующего поступления?">
             Укажи, когда ожидаешь следующий доход. По этой дате Plink рассчитает, на сколько дней распределить деньги
