@@ -6,9 +6,9 @@ header { padding: var(--space-16) 0; border-bottom: 1px solid var(--border); fle
 .theme-switcher label { display: flex; align-items: center; }
 h1 { margin: var(--space-32) 0 var(--space-16); font: clamp(2rem, 4vw, 2.5rem)/1.15 var(--font-display); }
 h2 { font-size: 1.25rem; line-height: 1.25; margin-bottom: var(--space-16); }
-section { min-width: 0; background: var(--surface); border-radius: var(--radius-card); padding: var(--space-16); overflow-wrap: anywhere; box-shadow: 0 3px 12px var(--shadow); }
+section { min-width: 0; background: var(--surface); border-radius: var(--radius-card); padding: var(--space-16); overflow-wrap: anywhere; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
 /* Финансовая сводка */
-.summary { padding: 0; background: transparent; box-shadow: none; }
+.summary { border: 0; padding: 0; background: transparent; box-shadow: none; }
 .limit { padding: clamp(1rem, 3vw, 2rem); background: var(--surface-soft); border-radius: 24px; }
 .limit h2 { margin: 0; font-size: 1.125rem; }
 .daily-amount { display: block; font: clamp(2.4rem, 6vw, 3.5rem)/1.15 var(--font-display); letter-spacing: -.035em; }
@@ -27,7 +27,6 @@ section { min-width: 0; background: var(--surface); border-radius: var(--radius-
 .metrics > div + div { background: var(--surface); }
 .metrics dt { min-height: 44px; }
 .metrics dd { font: 600 1.4rem/1.25 var(--font-ui); }
-.home-grid .stack section { box-shadow: none; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
 .brand-group { display: grid; gap: 0; }
 .brand-group small { max-width: 22ch; font-size: .8rem; }
 dd, b { font-weight: 650; }
@@ -89,7 +88,7 @@ form:not([novalidate]) :user-invalid + .input-error,
 section.summary .field-error, .plan .field-error { color: var(--error-on-soft); }
 form:not([novalidate]) :is(input, select):user-invalid,
 .show-errors :is(input, select):invalid, input[aria-invalid=true] { border-color: var(--error); }
-.shell { min-height: 100dvh; }
+.shell { background: var(--bg); min-height: 100dvh; }
 .home-grid, .stack, .summary { display: grid; gap: var(--space-16); align-content: start; }
 .home-grid { align-items: start; }
 .stack, .home-grid > * { min-width: 0; }
@@ -182,7 +181,7 @@ li { border-color: color-mix(in srgb, var(--border) 30%, transparent); }
 .app-menu summary::-webkit-details-marker { display: none; }
 .app-menu[open] summary::after { transform: rotate(225deg); }
 @media (hover: hover) {
-  .theme-switcher select:hover, .app-menu summary:hover { background: var(--surface-soft); }
+  .theme-switcher select:hover, .app-menu summary:hover { background: var(--surface-soft); color: var(--text); }
 }
 
 .welcome {
@@ -279,4 +278,21 @@ dialog.user-guide { width: min(36rem, calc(100% - 2rem)); overscroll-behavior: c
   .guide-trigger, .app-menu summary { padding-inline: 4px; }
   nav button { letter-spacing: -.035em; }
   .limit h2 { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+}
+
+
+/* Темы и обратная связь используют общий токен длительности. */
+.shell, section, nav, dialog, .limit, .metrics, .metrics > div, .plan, .forecast dl > div {
+  transition: background-color var(--motion) ease;
+}
+button, summary, input, select {
+  transition: background-color var(--motion) ease, border-color var(--motion) ease;
+}
+.share-track i, .track i { transition: width var(--motion) ease; }
+nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
+nav button:focus-visible { outline-offset: -3px; }
+nav button[aria-current]:focus-visible { outline-color: var(--action-text); }
+@media (forced-colors: active) {
+  nav [aria-current="page"], .switch [aria-pressed="true"] { border: 2px solid Highlight; }
+  nav button:focus-visible { outline-color: Highlight; }
 }
