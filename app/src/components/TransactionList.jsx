@@ -1,9 +1,9 @@
 import { displayDate } from './budgetView.js'
 import { money } from './money'
 
-export default function TransactionList({ entries, categories, limit, onHistory }) {
+export default function TransactionList({ entries, categories, limit, onHistory, headingRef }) {
   const sorted = [...entries].reverse().sort((first, second) => second.date.localeCompare(first.date))
-  return <section><h2>{onHistory ? 'Последние операции' : 'Все операции'}</h2>
+  return <section><h2 ref={headingRef} tabIndex={headingRef ? -1 : undefined}>{onHistory ? 'Последние операции' : 'История операций'}</h2>
     {entries.length === 0 && <p>Операций пока нет. Имеющиеся деньги можно внести как доход «Начальный остаток».</p>}
     <ul>{sorted.slice(0, limit).map(entry => {
       const income = entry.type === 'income'

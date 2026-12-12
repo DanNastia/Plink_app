@@ -9,6 +9,6 @@ export const sections = [
   },
   {
     id: 'analytics', label: 'Аналитика', path: 'M11 3a9 9 0 1 0 10 10H11Z M14 2v8h8a9 9 0 0 0-8-8Z',
-    views: [{ id: 'stats', label: 'Статистика' }, { id: 'history', label: 'История' }],
+    views: [{ id: 'stats', label: 'Аналитика' }],
   },
 ]

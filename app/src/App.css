@@ -307,3 +307,10 @@ nav button:is(:hover, :active):focus-visible { outline-color: var(--action-text)
   nav [aria-current="page"], :is(.switch, .view-switch) [aria-pressed="true"] { border: 2px solid Highlight; }
   nav button:focus-visible { outline-color: Highlight; }
 }
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: start;
+  gap: var(--space-16);
+}
