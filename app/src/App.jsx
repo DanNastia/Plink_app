@@ -254,7 +254,10 @@ export default function App() {
     const available = budget?.status === 'available'
     content = <>
       <div hidden={active !== 'home'}>
-        <p className="home-greeting">{!(available && budget.deficitKop > 0) && <CoinMascot mood="happy" />}<span><b>Привет!</b> Спланируем твой день?</span></p>
+        <div className="home-greeting">
+          <div><h2>Привет!</h2><p>Спланируем твой день?</p></div>
+          {!(available && budget.deficitKop > 0) && <CoinMascot mood="happy" size={80} />}
+        </div>
         <div className="home-grid" key={budgetVersion}>
           <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
               nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onStartOperation={startOperation} onOpenOperation={() => navigate('operation')} />

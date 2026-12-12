@@ -27,13 +27,15 @@ export default function PurchaseForecast({ available, onForecast }) {
   }
 
   return <section className="purchase-forecast" aria-labelledby="forecast-title">
-    <h2 id="forecast-title">
-      {showForecast && <CoinMascot mood="thinking" size={32} className="forecast-coin" />}
-      А если купить? <ContextHint label="Как работает прогноз покупки?">
-        Введи цену, чтобы увидеть, как покупка повлияет на дневной бюджет. Деньги останутся на балансе, а запись в журнале не появится
-      </ContextHint>
-    </h2>
-    <p className="forecast-intro">Сравни дневной лимит до и после покупки.</p>
+    <div className="forecast-heading">
+      <div>
+        <h2 id="forecast-title">А если купить? <ContextHint label="Как работает прогноз покупки?">
+          Введи цену, чтобы увидеть, как покупка повлияет на дневной бюджет. Деньги останутся на балансе, а запись в журнале не появится
+        </ContextHint></h2>
+        <p className="forecast-intro">Сравни дневной лимит до и после покупки.</p>
+      </div>
+      {showForecast && <CoinMascot mood="thinking" size={64} className="forecast-coin" />}
+    </div>
     <button className="secondary" disabled={!available} aria-expanded={showForecast} onClick={toggle}>
       {showForecast ? 'Закрыть' : 'Проверить покупку'}
     </button>
