@@ -1,9 +1,23 @@
 import DraftFields from './DraftFields'
 
-export default function TransactionForm({ type, onTypeChange, categories, today, onAddCategory, onAddTransaction }) {
+const modes = [
+  ['expense', 'Расход'],
+  ['income', 'Доход'],
+  ['plan', 'Платёж'],
+]
+
+export default function TransactionForm({ mode, onModeChange, categories, today, onAddCategory, onAddTransaction, onAddObligation }) {
   return <section className="operation-form" aria-label="Добавить операцию">
-    <div className="switch">{[['expense', 'Расход'], ['income', 'Доход']].map(([value, title]) =>
-      <button key={value} type="button" aria-pressed={type === value} onClick={() => onTypeChange(value)}>{title}</button>)}</div>
-    <DraftFields type={type} categories={categories[type]} today={today} onAddCategory={onAddCategory} onSubmitDraft={onAddTransaction} />
+    <div className="switch" role="group" aria-label="Режим формы">
+      {modes.map(([value, label]) => <button key={value} type="button" aria-pressed={mode === value}
+        onClick={() => onModeChange(value)}>{label}</button>)}
+    </div>
+    {['expense', 'income'].map(type => <div key={type} hidden={mode !== type}>
+      <DraftFields type={type} categories={categories[type]} today={today}
+        onAddCategory={onAddCategory} onSubmitDraft={onAddTransaction} />
+    </div>)}
+    <div hidden={mode !== 'plan'}>
+      <DraftFields type="plan" categories={categories.expense} onSubmitDraft={onAddObligation} />
+    </div>
   </section>
 }
