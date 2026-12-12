@@ -124,11 +124,6 @@ export default function App() {
     }
   }, [active, showWelcome])
 
-  function startOperation(value) {
-    setType(value)
-    navigate('operation')
-  }
-
   async function commit(change, reset = false) {
     if (writing.current) return 'Дождитесь завершения сохранения.'
     writing.current = true
@@ -260,7 +255,7 @@ export default function App() {
         </div>
         <div className="home-grid" key={budgetVersion}>
           <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
-              nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onStartOperation={startOperation} onOpenOperation={() => navigate('operation')} />
+              nextIncomeDate={state.nextIncomeDate} onSaveDate={saveDate} onOpenOperation={() => navigate('operation')} />
           <div className="stack">
             <PurchaseForecast available={available} onForecast={price => forecastPurchase(input, parseAmountKop(price))} />
             <TransactionList entries={state.transactions} categories={categories} limit={3}

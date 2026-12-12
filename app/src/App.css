@@ -97,7 +97,7 @@ form:not([novalidate]) :is(input, select):user-invalid,
 .stack, .home-grid > * { min-width: 0; }
 
 .date-area form { margin-top: var(--space-12); }
-.quick-actions { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.add-operation { width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--space-8); }
 .operations-panel { max-width: 640px; }
 .operations-panel > * + * { margin-top: var(--space-16); }
 .operation-form .switch { padding: var(--space-4); gap: var(--space-4); border-radius: var(--radius-control); background: var(--surface-soft); margin-bottom: var(--space-16); }
@@ -278,8 +278,6 @@ dialog.user-guide { width: min(36rem, calc(100% - 2rem)); overscroll-behavior: c
 .user-guide button { margin-top: var(--space-16); }
 
 @media (max-width: 599px) {
-  .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .quick-actions > :first-child { grid-column: 1 / -1; }
   .metrics { grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--surface-neutral); border-radius: 16px; padding: 4px 16px; }
   .metrics > div, .metrics > div + div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; background: transparent; border-radius: 0; padding: 4px 0; }
   .metrics > div + div { border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
