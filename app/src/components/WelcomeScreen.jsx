@@ -5,7 +5,7 @@ export default function WelcomeScreen({ onStart }) {
     <section aria-labelledby="welcome-title">
       <div className="welcome-mark" aria-hidden="true">
         <span className="brand">plink<span>.</span></span>
-        <CoinMascot mood="happy" />
+        <CoinMascot mood="happy" animated />
       </div>
       <h1 id="welcome-title">Plink — «не дай своей монетке убежать».</h1>
       <p>Посмотри, сколько можно потратить сегодня, чтобы денег хватило до следующего поступления.</p>

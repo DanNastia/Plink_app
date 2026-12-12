@@ -351,3 +351,31 @@ nav button:is(:hover, :active):focus-visible { outline-color: var(--action-text)
 @media (prefers-reduced-motion: no-preference) {
   .donut g { transition: opacity 160ms ease; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-coin-motion="happy"] .coin-figure {
+    animation: coin-hop 320ms ease-in-out;
+  }
+  [data-coin-motion="running"] .coin-figure {
+    animation: coin-run 420ms ease-in-out;
+  }
+  [data-coin-motion="running"] .coin-back-leg {
+    transform-origin: 39px 79px;
+    animation: coin-stride 420ms ease-in-out;
+  }
+  [data-coin-motion="running"] .coin-front-leg {
+    transform-origin: 61px 79px;
+    animation: coin-stride 420ms ease-in-out reverse;
+  }
+}
+@keyframes coin-hop {
+  45% { transform: translateY(-5px); }
+}
+@keyframes coin-run {
+  35% { transform: translate(3px, -4px); }
+  70% { transform: translate(4px, -1px); }
+}
+@keyframes coin-stride {
+  30% { transform: rotate(-15deg); }
+  70% { transform: rotate(12deg); }
+}

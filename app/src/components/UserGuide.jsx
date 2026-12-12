@@ -24,7 +24,7 @@ export default function UserGuide() {
           done.current.focus()
         }
       }}>
-      <h2 id="guide-title" ref={title} tabIndex={-1} className="mascot-note"><CoinMascot mood="running" />Как пользоваться Plink</h2>
+      <h2 id="guide-title" ref={title} tabIndex={-1} className="mascot-note"><CoinMascot mood="running" animated />Как пользоваться Plink</h2>
       <ol>
         <li><strong>Укажи дату поступления.</strong> На «Главной» найди «До поступления» и нажми «Изменить». Выбери будущую дату и нажми «Применить дату». Plink распределит свободные деньги по дням до поступления.</li>
         <li><strong>Запиши операцию.</strong> Открой «Операции». Выбери «Доход», если деньги пришли, или «Расход», если потратил деньги. Введи сумму, выбери категорию и нажми «Добавить доход» или «Добавить расход».</li>
