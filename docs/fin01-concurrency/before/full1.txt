@@ -1,0 +1,9 @@
+Chromium 156.0.8078.79
+AB [('Доход', 'f108ae7b-76b0-4ffe-a6a1-34d4eb4300cb'), ('А', '85777569-1d52-4fd1-bbc3-ba3a9d5776f1'), ('Б', '2c027742-fa86-4f85-ad3b-2bed4e9211c1')]
+BA [('Доход', '5c7536be-2f4b-4bcb-8209-51daae27f41d'), ('Б', 'a31f738a-ca82-4642-933d-920040e1e0cf'), ('А', '2a5a5c17-a594-4f1f-b79d-aca04a470f7a')]
+parallel [('Доход', 'e7fd9c84-0ae9-4e4e-89c3-e01d635841c9'), ('А', 'fef9b377-5a4b-498c-8932-e9c0167de726'), ('Б', 'f7579476-6da1-4d43-ae96-31ce252b7e64')]
+payment ['Платёж оплачен.', 'Этот платёж уже обработан.']
+legacy, quota, offline PASS
+reset PASS
+category PASS
+no locks PASS
