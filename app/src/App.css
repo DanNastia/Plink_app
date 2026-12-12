@@ -330,7 +330,10 @@ nav button:is(:hover, :active):focus-visible { outline-color: var(--action-text)
 }
 .donut-center strong { font: 600 1.5rem/1.1 var(--font-ui); }
 .donut-center strong.long-amount { font-size: 1rem; }
-.donut-empty { text-align: center; color: var(--muted); }
+.mascot-note { display: flex; align-items: center; gap: var(--space-8); }
+.mascot-note > svg { flex: none; }
+.payment-coin { vertical-align: middle; margin-inline-end: var(--space-4); }
+.donut-empty { justify-content: center; text-align: center; color: var(--muted); }
 .donut-legend li { padding: 0; }
 .donut-legend button {
   width: 100%; display: grid; grid-template-columns: .75rem minmax(0, 1fr) minmax(0, auto);

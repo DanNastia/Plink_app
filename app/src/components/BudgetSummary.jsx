@@ -1,3 +1,4 @@
+import CoinMascot from './CoinMascot'
 import ContextHint from './ContextHint'
 import { useState } from 'react'
 import { displayDate } from './budgetView'
@@ -40,7 +41,7 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
             </div>
             {share !== null && <div className="share-track" aria-hidden="true"><i style={{ width: share + '%' }} /></div>}
             <small>{share === null ? 'Доля не определена' : 'Доля баланса после вычета резерва'}</small>
-            {budget.deficitKop > 0 && <p className="shortfall">Не хватает <b>{money(budget.deficitKop)}</b></p>}
+            {budget.deficitKop > 0 && <p className="shortfall mascot-note"><CoinMascot mood="worried" /><span>Не хватает <b>{money(budget.deficitKop)}</b></span></p>}
           </div>
         </> : <p>{budgetError ?? 'Укажите будущую дату поступления.'}</p>}
       </div>
