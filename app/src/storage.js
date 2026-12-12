@@ -103,12 +103,12 @@ function readExisting(categories, storage) {
   } catch (cause) {
     throw storageError('read_failed', 'Не удалось прочитать данные Plink.', cause)
   }
-  if (raw === null) return { storage, saved: false, state: createInitialState() }
+  if (raw === null) return { storage, raw, saved: false, state: createInitialState() }
 
   try {
     const state = JSON.parse(raw)
     validateState(state, categories)
-    return { storage, saved: true, state }
+    return { storage, raw, saved: true, state }
   } catch (cause) {
     throw storageError('invalid_saved_state', 'Сохранение Plink повреждено.', cause)
   }
@@ -123,22 +123,91 @@ export function loadState(categories, storage) {
   return readExisting(categories, storage).state
 }
 
+// A Web Lock orders callbacks, but another renderer may still see old Web Storage.
+function openChecksums() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('plink.checksums', 1)
+    request.onupgradeneeded = () => request.result.createObjectStore('budgets')
+    request.onerror = () => reject(request.error)
+    request.onsuccess = () => resolve(request.result)
+  })
+}
+
+function checksumTransaction(db, mode, action) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction('budgets', mode)
+    const request = action(transaction.objectStore('budgets'))
+    transaction.onabort = () => reject(transaction.error)
+    transaction.oncomplete = () => resolve(request.result)
+  })
+}
+
+async function checksum(raw) {
+  const bytes = new TextEncoder().encode(raw)
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
+async function currentSnapshot(categories, existing, expected) {
+  if (expected === undefined) return existing
+  // Yield through digest(), then re-read only on mismatch. Never apply a stale command.
+  let remainingReads = 32
+  while (await checksum(existing.raw) !== expected) {
+    if (remainingReads-- === 0) {
+      throw new Error('Бюджет не синхронизирован. Запись отменена. Проверьте данные в других вкладках.')
+    }
+    existing = readExisting(categories, existing.storage)
+  }
+  return existing
+}
+
+async function persist(existing, next, db, expected, categories) {
+  try {
+    const serialized = JSON.stringify(next)
+    const persisted = JSON.parse(serialized)
+    validateState(persisted, categories)
+    // Commit the guard first: a failed IndexedDB transaction must never publish a budget.
+    if (db) {
+      const digest = await checksum(serialized)
+      await checksumTransaction(db, 'readwrite', store => store.put(digest, STORAGE_KEY))
+    }
+    try {
+      existing.storage.setItem(STORAGE_KEY, serialized)
+    } catch (cause) {
+      if (db) {
+        await checksumTransaction(db, 'readwrite', store => expected === undefined
+          ? store.delete(STORAGE_KEY) : store.put(expected, STORAGE_KEY))
+      }
+      throw cause
+    }
+    return persisted
+  } catch (cause) {
+    throw storageError('write_failed', 'Не удалось сохранить данные Plink.', cause)
+  }
+}
+
 export async function updateState(change, categories, storage, locks = globalThis.navigator?.locks) {
   if (!locks?.request) {
     throw new Error('Безопасная запись недоступна. Откройте Plink по HTTPS в браузере с поддержкой Web Locks.')
   }
   return locks.request(STORAGE_KEY, async () => {
-    const existing = readExisting(categories, storage)
-    const next = change(existing.state)
-    validateState(next, categories)
+    const initial = readExisting(categories, storage)
+    let db, expected
     try {
-      const serialized = JSON.stringify(next)
-      const persisted = JSON.parse(serialized)
-      validateState(persisted, categories)
-      existing.storage.setItem(STORAGE_KEY, serialized)
-      return persisted
-    } catch (cause) {
-      throw storageError('write_failed', 'Не удалось сохранить данные Plink.', cause)
+      if (storage == null || (typeof Storage !== 'undefined' && storage instanceof Storage)) {
+        try {
+          db = await openChecksums()
+          expected = await checksumTransaction(db, 'readonly', store => store.get(STORAGE_KEY))
+        } catch (cause) {
+          throw storageError('read_failed', 'Не удалось проверить актуальность бюджета.', cause)
+        }
+      }
+      const existing = await currentSnapshot(categories, initial, expected)
+      const next = change(existing.state)
+      validateState(next, categories)
+      return await persist(existing, next, db, expected, categories)
+    } finally {
+      db?.close()
     }
   })
 }

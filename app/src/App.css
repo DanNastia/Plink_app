@@ -101,10 +101,14 @@ form:not([novalidate]) :is(input, select):user-invalid,
 .date-area form { margin-top: var(--space-12); }
 .quick-actions { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
 .operation-form { max-width: 640px; }
-nav { position: fixed; z-index: 2; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: var(--space-4) 0; background: var(--surface); box-shadow: 0 0 12px var(--shadow); }
+nav { position: fixed; z-index: 2; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-4) 0; background: var(--surface); box-shadow: 0 0 12px var(--shadow); }
 nav button { display: grid; place-items: center; gap: var(--space-4); background: transparent; color: var(--muted); border: 0; padding: var(--space-4) 0; font-size: .75rem; overflow-wrap: anywhere; }
 nav svg { width: 22px; height: 22px; }
-nav [aria-current] { background: var(--action-bg); color: var(--action-text); }
+nav [aria-current="page"], .view-switch [aria-pressed="true"] {
+  background: var(--surface-soft); color: var(--text);
+}
+.view-switch { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-bottom: var(--space-16); }
+.view-switch [aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2em; }
 :root { --nav-space: 5rem; scroll-padding-block: var(--space-16) max(var(--nav-space), env(safe-area-inset-bottom)); }
 main { padding-bottom: calc(max(var(--nav-space), env(safe-area-inset-bottom)) + var(--space-24)); }
 header { padding-top: max(var(--space-16), env(safe-area-inset-top)); }
@@ -298,8 +302,8 @@ button, summary, input, select {
 .share-track i, .track i { transition: width var(--motion) ease; }
 nav [aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
 nav button:focus-visible { outline-offset: -3px; }
-nav button[aria-current]:focus-visible { outline-color: var(--action-text); }
+nav button:is(:hover, :active):focus-visible { outline-color: var(--action-text); }
 @media (forced-colors: active) {
-  nav [aria-current="page"], .switch [aria-pressed="true"] { border: 2px solid Highlight; }
+  nav [aria-current="page"], :is(.switch, .view-switch) [aria-pressed="true"] { border: 2px solid Highlight; }
   nav button:focus-visible { outline-color: Highlight; }
 }

@@ -256,3 +256,21 @@ test('без Web Locks запись и действие не выполняют�
   await assert.rejects(updateState(() => assert.fail(), categories, storage, null), /Web Locks/)
   assert.equal(storage.raw, null)
 })
+
+test('повторная оплата не заменяет ID первого расхода даже при неизменном балансе', async () => {
+  const storage = memoryStorage(JSON.stringify(state({ transactions: [income] })))
+  const pay = id => updateState(previous => {
+    const [current] = previous.obligations
+    if (current.paidTransactionId !== null) throw new Error('Платёж уже обработан')
+    return {
+      ...previous,
+      transactions: [...previous.transactions, { ...expense, id }],
+      obligations: [{ ...current, paidTransactionId: id }],
+    }
+  }, categories, storage)
+  const results = await Promise.allSettled([pay('a'), pay('b')])
+  assert.deepEqual(results.map(result => result.status), ['fulfilled', 'rejected'])
+  assert.match(results[1].reason.message, /уже обработан/)
+  assert.deepEqual(storage.writes.map(write => JSON.parse(write.value).transactions[1].id), ['a'])
+  assert.equal(loadState(categories, storage).obligations[0].paidTransactionId, 'a')
+})
