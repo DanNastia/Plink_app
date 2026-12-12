@@ -51,4 +51,4 @@ body, h1, h2, p, dl, dd, ul { margin: 0; }
 button, input, select { font: inherit; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-dd, b, .limit strong, .chart-row span { font-variant-numeric: tabular-nums; }
+dd, b, .limit strong, .donut-center strong { font-variant-numeric: tabular-nums; }
