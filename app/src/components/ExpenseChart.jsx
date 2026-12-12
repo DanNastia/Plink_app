@@ -1,3 +1,4 @@
+import CoinMascot from './CoinMascot'
 import { useState } from 'react'
 import { money } from './money'
 
@@ -64,7 +65,7 @@ export default function ExpenseChart({ rows, month }) {
         <small>{selected ? percent.format(selected.percent / 100) : month}</small>
       </div>
     </div>
-    {rows.length === 0 ? <p className="donut-empty">В этом месяце пока нет расходов</p>
+    {rows.length === 0 ? <p className="donut-empty mascot-note"><CoinMascot mood="sleepy" /><span>В этом месяце пока нет расходов</span></p>
       : <ul className="donut-legend" aria-label="Категории расходов">{segments.map(({ row, color }) =>
         <li key={row.title}>
           <button type="button" aria-pressed={selected === row} onClick={() => toggle(row.title)}>

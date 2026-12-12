@@ -1,7 +1,10 @@
+import CoinMascot from './CoinMascot'
 import ContextHint from './ContextHint'
 import { useState } from 'react'
 import { displayDate } from './budgetView.js'
 import { money } from './money'
+
+const paymentSuccess = 'Платёж оплачен.'
 
 function planStatus(plan, today, nextIncomeDate, transactions) {
   if (plan.paidTransactionId !== null) {
@@ -25,10 +28,10 @@ export default function Obligations({ plans, transactions, categories, today, ne
       <small>{categories.find(([id]) => id === plan.categoryId)?.[1]}</small>
       <p>До {displayDate(plan.dueDate)} · {planStatus(plan, today, nextIncomeDate, transactions)}</p>
       {plan.paidTransactionId === null && <div className="actions">
-        <button onClick={async () => setMessage(await onPay(plan.id) ?? 'Платёж оплачен.')}>Оплатить</button>
+        <button onClick={async () => setMessage(await onPay(plan.id) ?? paymentSuccess)}>Оплатить</button>
         <button className="secondary" onClick={async () => setMessage(await onCancel(plan.id) ?? 'План отменён.')}>Отменить план</button>
       </div>}
     </div>)}
-    <small role="status">{message}</small>
+    <small role="status">{message === paymentSuccess && <CoinMascot mood="celebrate" size={20} className="payment-coin" />}{message}</small>
   </section>
 }
