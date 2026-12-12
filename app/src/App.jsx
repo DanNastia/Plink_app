@@ -265,14 +265,13 @@ export default function App() {
           </div>
         </div>
       </div>
-      <div hidden={active !== 'operation'}>
-        <TransactionForm key={budgetVersion} type={type} onTypeChange={setType} onAddTransaction={addTransaction} onAddCategory={addCategory} categories={categories} today={today} />
-        <BudgetManagement onReset={resetBudget} />
-      </div>
-      <div hidden={active !== 'plans'}>
-        <Obligations key={budgetVersion} plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
-          nextIncomeDate={available ? state.nextIncomeDate : null} onAdd={addObligation}
+      <div className="operations-panel" hidden={active !== 'operation'}>
+        <TransactionForm key={budgetVersion} mode={type} onModeChange={setType} categories={categories} today={today}
+          onAddCategory={addCategory} onAddTransaction={addTransaction} onAddObligation={addObligation} />
+        <Obligations key={'plans-' + budgetVersion} plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
+          nextIncomeDate={available ? state.nextIncomeDate : null}
           onPay={id => changeObligation(id, true)} onCancel={id => changeObligation(id, false)} />
+        <BudgetManagement onReset={resetBudget} />
       </div>
       {active === 'stats' && <div className="analytics-grid">
         <ExpenseChart rows={expenseRows(state.transactions, categories.expense, today)} month={currentMonth(today)} />

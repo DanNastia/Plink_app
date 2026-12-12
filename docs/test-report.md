@@ -331,3 +331,61 @@ Linux, Node 24.22.3, npm 11.19.1, Python 3.12, Playwright, Chromium 158.0.8127.0
 **FIN-01 · PASS.** На preview и Pages повторены AB, BA, конкуренция под настоящей Web Lock, двойная оплата и внешний сброс. Потерь операций не выявлено. В storage.updateState запись сериализована, при недоступности Web Locks локальная проверка подтвердила отказ без потери черновика.
 
 **READY WITH COMMENTS** для технического объёма M-44. Блокирующих дефектов приложения не выявлено. Рекомендуется включить обновлённый браузерный сценарий в CI. Физические устройства, другие движки и исследование с участниками в M-44 — NOT RUN. Исходное решение M-41 относится к прежнему SHA.
+
+## 11.12.2026 · FIN-01 после M-50.1
+
+Мария Козубенко · разработка, тестирование и ревью · `maria/feature-fin01-concurrency`
+
+База `89b4894c26a4b21adf0d2b00d3412403361d5144`. Исправление [62943db](https://github.com/DanNastia/Plink_app/commit/62943dbf9faec3f045269e6e0071ea4540f9d1c2) повторно проверено в отдельном checkout. Локальный коммит `f157f2adf3564125bce692ec3f9e8a2081a81db8` до публикации и опубликованный коммит имеют одинаковое дерево `1428a6d93575a9d1f49f5af61ea58e6295a5504a`. Последующий коммит добавляет документацию и результаты.
+
+### Диагноз и границы
+
+В [исходной трассе №3](https://github.com/DanNastia/Plink_app/blob/7a0a9424911c223a2fd265f9007d1688d6593d1b/docs/m50-1-evidence/after-io.jsonl#L3) обе вкладки прочитали null, создали разные расходы, подтвердили оплату и оставили только второй ID. В исходном storage.js:130–138 Web Lock упорядочивал вызовы, но единственное чтение могло вернуть старый JSON. В App.jsx:182–197 проверка статуса и добавление расхода зависели от этого снимка. Высокая важность из-за ложного подтверждения.
+
+На этой машине в обычных сериях исходной версии ни один из трёх сбоев не повторился. Отдельно [подставили исходный снимок](fin01-concurrency/before/stale.jsonl) при первом чтении каждой команды внутри настоящей блокировки. Вызовы setItem оставались настоящими. Получили три сбоя из трёх.
+
+- Оплата дала два подтверждения и два ID при остатке 900 ₽. Проверка [истории записи](../qa/check_payment_ids.py) отвергла также исходный случай №3 из PR №62.
+- Разные расходы. App.jsx:170 добавляет запись к прочитанному списку. Обе вкладки начали с одного дохода. Из расходов `3363fdfa…` и `1c0d059d…` после reload остался только второй. Высокая важность.
+- Категория. В App.jsx:152–162 обе проверки уникальности увидели пустой список и выдали разные ID. После замещения первая форма показывала сохранённый ID, второй select вернул пустую строку. Средняя важность.
+
+Для падений FIN-01 на строках 93 и 196 этот эксперимент доказывает достаточность устаревшего чтения. Точная причина исторических падений без соответствующих трасс неизвестна. Отдельного дефекта формы в сериях не выявлено.
+
+Согласование Анастасии на общий путь записи и тесты подтверждено Марией до правок. Изменён storage.js. Под Web Lock команда выполняется только для JSON, соответствующего SHA-256 в завершённой транзакции IndexedDB. Это работает до получения события storage. При отказе setItem модуль откатывает отметку. Обработчики, формулы, формат plink.v1 и qa/fin01.py без изменений. [Контракт и ограничения](storage-contract.md#fin-01--проверка-актуальности-при-записи).
+
+### Серии и готовность
+
+Linux, Python Playwright, Chromium headless shell 156.0.8078.79, Vite production preview на 127.0.0.1:4174/Plink_app/. Первичная попытка запуска обычного Chromium завершилась до открытия страниц из-за запрета socket. Все измерения сделаны в headless shell той же версии. Каждый повтор начинается с нового контекста и двух вкладок. Оба запроса ждут настоящую блокировку plink.v1. В оплате 20 повторов на 360×800 и 4 на 390×800, в остальных сценариях 360×800.
+
+| Проверка | База | Локальная сборка | Опубликованный SHA |
+|---|---|---|---|
+| Оплата с записью всех getItem/setItem | [24/24](fin01-concurrency/before/payment.jsonl) | [24/24](fin01-concurrency/after/payment.jsonl) | [24/24](fin01-concurrency/published/payment.jsonl) |
+| Оплата без перехвата методов | [24/24](fin01-concurrency/before/plain.jsonl) | [24/24](fin01-concurrency/after/plain.jsonl) | Отдельно не повторялась |
+| Разные расходы и категория | [24/24 каждая](fin01-concurrency/before/pair.jsonl) | [24/24 каждая](fin01-concurrency/after/pair.jsonl) | [24/24 каждая](fin01-concurrency/published/pair.jsonl) |
+| Подмена первого чтения | [0/3](fin01-concurrency/before/stale.jsonl) | [3/3](fin01-concurrency/after/stale.jsonl) | [3/3](fin01-concurrency/published/stale.jsonl) |
+| Полный qa/fin01.py | [3/3](fin01-concurrency/before/) | [3/3](fin01-concurrency/after/) | [1](fin01-concurrency/published/full1.txt) · [2](fin01-concurrency/published/full2.txt) · [3](fin01-concurrency/published/full3.txt) прошли |
+| npm test, lint, build | 48/48, PASS, PASS | 49/49, PASS, PASS | [49/49](fin01-concurrency/published/tests.txt), [PASS](fin01-concurrency/published/lint.txt), [PASS](fin01-concurrency/published/build.txt) |
+
+**Оплата готова по критериям.** [Сводка по вкладкам](fin01-concurrency/published/payment.csv) содержит чтения после клика, включая контрольные чтения, успешные записи и уведомления. В №1 Б прочитала null и записала `706f88a8-d4dd-4ffd-9794-0f1ee5c110cb` с сообщением «Платёж оплачен.». А прочитала этот ID и показала «Этот платёж уже обработан.» без записи. Во всех 24 случаях один расход 100 ₽ на доход 1 000 ₽, один setItem оплаты, один и тот же ID в расходе и paidTransactionId обеих вкладок до и после reload, остаток 900 ₽.
+
+**Разные расходы готовы по критериям.** При заблокированной доставке storage приложению оба исходных ID из успешных записей 100 ₽ и 50 ₽ сохранились в обеих вкладках. После reload три операции, 850 ₽. AB и BA проверены в каждом полном запуске.
+
+**Категория готова по критериям.** Одна «Кофе», оба фактических select.value равны сохранённому ID. Сумма 10, дата и комментарий «Кофе» сохранились. В №1 ID `custom-10b33984-78f4-4a06-9b12-0c139a16f687`.
+
+Дополнительно прошли [пилот до фиксации кода](fin01-concurrency/pilot.jsonl) и [dev](fin01-concurrency/after/dev.jsonl) с подменой чтения, по три сценария. Проверены [старый бюджет без отметки и отказ IndexedDB](fin01-concurrency/after/legacy.txt), [постоянное расхождение](fin01-concurrency/published/guard.txt), отказ setItem, повтор офлайн, сброс и отсутствие Web Locks. При постоянном расхождении нет записи, черновик остаётся. Риск при аварийном завершении между двумя хранилищами остаётся. Запись может заблокироваться до сверки данных. Аварийное завершение и другие браузеры не проверялись.
+
+### Повтор проверки
+
+Собрать приложение из app командой `npm ci && npm run build` и запустить `npm run preview -- --host 127.0.0.1 --port 4174 --strictPort`. В другом терминале из корня с установленным Playwright и заданным CHROMIUM_PATH выполнить команды ниже. Скрипт диагностики взят без изменений из открытого PR №62.
+
+```bash
+git fetch origin maria/feature-m50-1-payment-diagnostics
+out=$(mktemp -d)
+git show 7a0a9424911c223a2fd265f9007d1688d6593d1b:docs/m50-1-evidence/payment_diagnostics.py > "$out/payment_diagnostics.py"
+export PYTHONPATH="$PWD/qa:$out" PLINK_URL=http://127.0.0.1:4174/Plink_app/ PLINK_TRACE_IO=1 PLINK_REPEATS=24
+python "$out/payment_diagnostics.py" "$out/payment.jsonl"
+python qa/check_payment_ids.py "$out/payment.jsonl"
+python qa/concurrent_forms.py "$out/pair.jsonl"
+python qa/stale_snapshot.py > "$out/stale.jsonl"
+python qa/guard_failure.py
+for i in 1 2 3; do python qa/fin01.py > "$out/full$i.txt" 2>&1 || echo "FAIL $i"; done
+```

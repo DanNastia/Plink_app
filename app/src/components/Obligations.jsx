@@ -1,6 +1,5 @@
 import ContextHint from './ContextHint'
 import { useState } from 'react'
-import DraftFields from './DraftFields'
 import { displayDate } from './budgetView.js'
 import { money } from './money'
 
@@ -15,7 +14,7 @@ function planStatus(plan, today, nextIncomeDate, transactions) {
   return parts.length ? parts.join(' · ') : 'Запланировано'
 }
 
-export default function Obligations({ plans, transactions, categories, today, nextIncomeDate, onAdd, onPay, onCancel }) {
+export default function Obligations({ plans, transactions, categories, today, nextIncomeDate, onPay, onCancel }) {
   const [message, setMessage] = useState('')
   return <section><h2>Обязательные платежи <ContextHint label="Как работает обязательный платёж?">
           Добавь платёж, который планируешь оплатить. Когда отметишь его оплаченным, Plink запишет расход
@@ -31,8 +30,5 @@ export default function Obligations({ plans, transactions, categories, today, ne
       </div>}
     </div>)}
     <small role="status">{message}</small>
-    <details><summary>Добавить платёж</summary>
-      <DraftFields type="plan" categories={categories} onSubmitDraft={onAdd} />
-    </details>
   </section>
 }

@@ -15,16 +15,6 @@ export default function DraftFields({ categories, today, type, onAddCategory, on
   const [feedback, setFeedback] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [saveError, setSaveError] = useState('')
-  const [previousType, setPreviousType] = useState(type)
-  if (previousType !== type) {
-    setPreviousType(type)
-    setCategoryDraft(null)
-    setCategoryError('')
-    setAttempted(false)
-    setSaveError('')
-    setFeedback('')
-    if (!categories.some(([id]) => id === categoryId)) setCategory('')
-  }
 
   async function finishCategory() {
     const { id, error } = await onAddCategory(type, categoryDraft)
