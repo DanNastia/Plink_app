@@ -17,7 +17,7 @@ function MetricIcon({ type }) {
   </svg>
 }
 
-export default function BudgetSummary({ budget, budgetError, balanceKop, nextIncomeDate, onSaveDate, onStartOperation, onOpenOperation }) {
+export default function BudgetSummary({ budget, budgetError, balanceKop, nextIncomeDate, onSaveDate, onOpenOperation }) {
   const [date, setDate] = useState(nextIncomeDate ?? '')
   const [message, setMessage] = useState('')
   const [editing, setEditing] = useState(false)
@@ -76,10 +76,12 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
         Сюда входят неоплаченные платежи со сроком раньше следующего поступления, в том числе просроченные. Список обязательных платежей находится в разделе «Операции».
       </ContextHint></dt><dd>{money(budget.reserveKop)}</dd></div>}
     </dl>
-    <div className="quick-actions">
-      <button onClick={onOpenOperation}>Добавить операцию</button>
-      <button className="secondary" onClick={() => onStartOperation('income')}>+ Доход</button>
-      <button className="secondary" onClick={() => onStartOperation('expense')}>− Расход</button>
-    </div>
+    <button className="add-operation" type="button" onClick={onOpenOperation}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" focusable="false">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      Добавить операцию
+    </button>
   </section>
 }
