@@ -17,7 +17,7 @@ function planStatus(plan, today, nextIncomeDate, transactions) {
 export default function Obligations({ plans, transactions, categories, today, nextIncomeDate, onPay, onCancel }) {
   const [message, setMessage] = useState('')
   return <section><h2>Обязательные платежи <ContextHint label="Как работает обязательный платёж?">
-          Добавь платёж, который планируешь оплатить. Когда отметишь его оплаченным, Plink запишет расход
+          Чтобы запланировать платёж, выбери «Платёж» вверху раздела «Операции». После оплаты расход появится в истории операций в «Аналитике».
         </ContextHint></h2>
     {plans.length === 0 && <p>Обязательных платежей пока нет.</p>}
     {plans.map(plan => <div className="plan" key={plan.id}>

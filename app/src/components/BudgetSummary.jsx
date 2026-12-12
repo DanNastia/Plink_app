@@ -72,7 +72,7 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
     <dl className="metrics">
       <div><dt><MetricIcon type="balance" />Баланс</dt><dd>{money(balanceKop)}</dd></div>
       {available && <div><dt><MetricIcon type="reserve" />В резерве <ContextHint label="Как рассчитывается резерв?">
-        Сюда входят неоплаченные платежи со сроком раньше следующего поступления, в том числе просроченные
+        Сюда входят неоплаченные платежи со сроком раньше следующего поступления, в том числе просроченные. Список обязательных платежей находится в разделе «Операции».
       </ContextHint></dt><dd>{money(budget.reserveKop)}</dd></div>}
     </dl>
     <div className="quick-actions">
