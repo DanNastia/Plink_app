@@ -97,23 +97,29 @@ export default function App() {
   const [type, setType] = useState('expense')
   const [budgetVersion, setBudgetVersion] = useState(0)
   const heading = useRef(null)
+  const historyHeading = useRef(null)
   const activeSection = sections.find(section => section.views.some(view => view.id === active))
   const lastView = useRef({})
   const positions = useRef({})
   const navigating = useRef(false)
 
-  function navigate(id) {
+  function navigate(id, destination = 'heading') {
     if (active === id) return
     lastView.current[activeSection.id] = active
     positions.current[active] = window.scrollY
-    navigating.current = true
+    navigating.current = destination
     setActive(id)
   }
 
   useLayoutEffect(() => {
     if (navigating.current) {
-      heading.current.focus({ preventScroll: true })
-      window.scrollTo(0, positions.current[active] ?? 0)
+      if (navigating.current === 'history' && historyHeading.current) {
+        historyHeading.current.focus({ preventScroll: true })
+        historyHeading.current.scrollIntoView({ block: 'start' })
+      } else {
+        heading.current.focus({ preventScroll: true })
+        window.scrollTo(0, active === 'stats' ? 0 : positions.current[active] ?? 0)
+      }
       navigating.current = false
     }
   }, [active, showWelcome])
@@ -228,7 +234,7 @@ export default function App() {
     } catch {
       // При отказе записи отметка продолжает действовать в текущем сеансе.
     }
-    navigating.current = true
+    navigating.current = 'heading'
     setWelcomeSeen(true)
   }} />
 
@@ -255,7 +261,7 @@ export default function App() {
           <div className="stack">
             <PurchaseForecast available={available} onForecast={price => forecastPurchase(input, parseAmountKop(price))} />
             <TransactionList entries={state.transactions} categories={categories} limit={3}
-              onHistory={() => navigate('history')} />
+              onHistory={() => navigate('stats', 'history')} />
           </div>
         </div>
       </div>
@@ -267,8 +273,10 @@ export default function App() {
           onPay={id => changeObligation(id, true)} onCancel={id => changeObligation(id, false)} />
         <BudgetManagement onReset={resetBudget} />
       </div>
-      {active === 'stats' && <ExpenseChart rows={expenseRows(state.transactions, categories.expense, today)} month={currentMonth(today)} />}
-      {active === 'history' && <TransactionList entries={state.transactions} categories={categories} />}
+      {active === 'stats' && <div className="analytics-grid">
+        <ExpenseChart rows={expenseRows(state.transactions, categories.expense, today)} month={currentMonth(today)} />
+        <TransactionList entries={state.transactions} categories={categories} headingRef={historyHeading} />
+      </div>}
     </>
   }
 
