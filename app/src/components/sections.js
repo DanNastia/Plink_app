@@ -5,7 +5,7 @@ export const sections = [
   },
   {
     id: 'operations', label: 'Операции', path: 'M12 4v16 M4 12h16',
-    views: [{ id: 'operation', label: 'Доходы и расходы' }, { id: 'plans', label: 'Платежи' }],
+    views: [{ id: 'operation', label: 'Операции' }],
   },
   {
     id: 'analytics', label: 'Аналитика', path: 'M11 3a9 9 0 1 0 10 10H11Z M14 2v8h8a9 9 0 0 0-8-8Z',

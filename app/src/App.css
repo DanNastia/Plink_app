@@ -69,7 +69,7 @@ button:enabled:active, summary:active { background: var(--action-pressed); color
 small { display: block; color: var(--muted); font-size: .875rem; }
 .summary small, .plan small { color: var(--muted-on-soft); }
 .plan { background: var(--surface-soft); border-radius: var(--radius-control); padding: var(--space-16); }
-.plan p, .forecast, details form, .chart-row, summary, .plan + .plan, .switch + form { margin-top: var(--space-12); }
+.plan p, .forecast, details form, .chart-row, summary, .plan + .plan { margin-top: var(--space-12); }
 .actions { justify-content: flex-start; margin-top: var(--space-16); flex-wrap: wrap; }
 .track { height: 10px; background: var(--chart-track); border-radius: var(--radius-control); margin-top: var(--space-8); overflow: hidden; }
 .track i { display: block; height: 100%; background: var(--chart-fill); }
@@ -100,7 +100,10 @@ form:not([novalidate]) :is(input, select):user-invalid,
 
 .date-area form { margin-top: var(--space-12); }
 .quick-actions { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
-.operation-form { max-width: 640px; }
+.operations-panel { max-width: 640px; }
+.operations-panel > * + * { margin-top: var(--space-16); }
+.operation-form .switch { padding: var(--space-4); gap: var(--space-4); border-radius: var(--radius-control); background: var(--surface-soft); margin-bottom: var(--space-16); }
+.operation-form .switch button { padding-inline: var(--space-4); }
 nav { position: fixed; z-index: 2; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-4) 0; background: var(--surface); box-shadow: 0 0 12px var(--shadow); }
 nav button { display: grid; place-items: center; gap: var(--space-4); background: transparent; color: var(--muted); border: 0; padding: var(--space-4) 0; font-size: .75rem; overflow-wrap: anywhere; }
 nav svg { width: 22px; height: 22px; }
