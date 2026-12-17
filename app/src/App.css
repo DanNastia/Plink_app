@@ -353,7 +353,8 @@ dialog.user-guide { width: min(36rem, calc(100% - 2rem)); overscroll-behavior: c
 .user-guide h2 { margin: 0; }
 .user-guide ol { padding-inline-start: 1.5rem; }
 .user-guide li { display: list-item; padding: 0; border: 0; }
-.user-guide li + li { margin-top: var(--space-12); }
+.user-guide li + li, .user-guide > .install-info { margin-top: var(--space-16); }
+.user-guide > h3 + p { margin-top: var(--space-8); }
 .user-guide h3 { margin: 0; font-size: 1rem; }
 .user-guide button { margin-top: var(--space-16); }
 .install-info { display: grid; gap: var(--space-8); padding: var(--space-12); background: var(--surface-soft); border-radius: var(--radius-control); }
