@@ -123,3 +123,5 @@
 - 2026-12-17 — Мария Козубенко, #77, maria/feature-mascot-placement. Мария подтвердила согласие Анастасии. plink-developer перенёс улыбающуюся монетку от приветствия к форме операций. plink-tester проверил 9 ширин, 3 темы, 3 режима и оба состояния прогноза. npm test (49/49), npm run lint и npm run build прошли. [Отчёт и снимки](test-report.md).
 
 - 2026-12-17 — Мария Козубенко, frontend-разработчик, maria/feature-coin-speech. Правки интерфейса согласованы с Анастасией. В App.jsx и App.css добавлены реплики для трёх вкладок операций. npm test (49/49), npm run lint и npm run build прошли. Chromium, 360–1440 px, три темы. Монетка неподвижна при смене вкладки, текст занимает 2–3 строки, при нехватке места композиция скрыта.
+
+- 2026-12-17 — Мария Козубенко, frontend-разработчик и тестировщик, maria/feature-payment-feedback. В DraftFields объединены валидация и уведомления операций. Добавлены qa/payment_feedback.py, отчёт и два снимка. npm test (49/49), npm run lint, npm run build и Chromium (2 ширины × 3 темы) прошли.
