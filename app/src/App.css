@@ -98,13 +98,53 @@ form:not([novalidate]) :is(input, select):user-invalid,
 
 .date-area form { margin-top: var(--space-12); }
 .add-operation { width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--space-8); }
-.operations-panel { --form-width: 640px; }
+.operations-panel { --form-width: 640px; container-type: inline-size; }
 .operations-panel > * + * { max-width: var(--form-width); margin-top: var(--space-16); }
 .operation-row { display: grid; grid-template-columns: min(100%, var(--form-width)) minmax(0, 1fr); }
-.operation-coin { display: none; }
-@media (min-width: 768px) {
-  .operation-coin { display: block; place-self: center; max-width: 80%; height: auto; pointer-events: none; }
+.operation-guide { display: none; }
+@container (min-width: 920px) {
+  .operation-guide {
+    display: grid;
+    justify-items: center;
+    align-self: start;
+    gap: var(--space-16);
+    padding-top: var(--space-32);
+    pointer-events: none;
+  }
 }
+.operation-speech {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: min(16rem, 85%);
+  margin-right: 8%;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.4;
+}
+.operation-speech::after {
+  content: "";
+  position: absolute;
+  left: 62%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  transform: rotate(45deg);
+}
+.operation-speech span { grid-area: 1 / 1; }
+.operation-speech [aria-hidden="true"] { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .operation-speech span { transition: opacity 250ms ease; }
+}
+.operation-coin { margin-left: 8%; max-width: 80%; height: auto; }
 .operation-form .switch { padding: var(--space-4); gap: var(--space-4); border-radius: var(--radius-control); background: var(--surface-soft); margin-bottom: var(--space-16); }
 .operation-form .switch button { padding-inline: var(--space-4); }
 nav { position: fixed; z-index: 2; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-4) 0; background: var(--surface); border-top: 1px solid var(--border); }
