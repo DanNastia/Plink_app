@@ -414,3 +414,15 @@ for i in 1 2 3; do python qa/fin01.py > "$out/full$i.txt" 2>&1 || echo "FAIL $i"
 | --- | --- | --- |
 | Главная | [1440](screenshots/mascot-77/home-1440.png) | [390](screenshots/mascot-77/home-390.png) · [Прогноз](screenshots/mascot-77/forecast-390.png) |
 | Операции | [1440](screenshots/mascot-77/operations-1440.png) | [390](screenshots/mascot-77/operations-390.png) |
+
+## Обратная связь платежа · 2026-12-17
+
+Ветка `maria/feature-payment-feedback`, база `de28aa5`. На исходной версии после добавления «Интернет» за 1200 ₽ появились две ошибки. После исправления в Chromium на 360 и 1440 px в светлой, тёмной и системной темах все сценарии прошли.
+
+- Новая форма нейтральна. Пустая отправка показывает четыре ошибки, исправление каждого поля убирает его ошибку.
+- После записи поля пустые, видна одна зелёная плашка. Двойной клик при добавлении «Телефон» создал ровно один платёж.
+- Ввод следующего названия убрал плашку. При QuotaExceededError черновик «Аренда» сохранился, запись прошла после повтора. После перезагрузки осталось три платежа и две операции (доход и расход по 100 ₽).
+
+Запуск из корня при работающем Vite preview — `CHROMIUM_PATH=/usr/bin/chromium python qa/payment_feedback.py`. Для dev задайте PLINK_URL. Путь к снимкам без суффикса ширины задаёт PLINK_SCREENSHOT.
+
+[360 px](screenshots/payment-feedback/success-360.png) · [1440 px](screenshots/payment-feedback/success-1440.png)
