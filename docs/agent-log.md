@@ -125,3 +125,5 @@
 - 2026-12-17 — Мария Козубенко, frontend-разработчик, maria/feature-coin-speech. Правки интерфейса согласованы с Анастасией. В App.jsx и App.css добавлены реплики для трёх вкладок операций. npm test (49/49), npm run lint и npm run build прошли. Chromium, 360–1440 px, три темы. Монетка неподвижна при смене вкладки, текст занимает 2–3 строки, при нехватке места композиция скрыта.
 
 - 2026-12-17 — Мария Козубенко, frontend-разработчик и тестировщик, maria/feature-payment-feedback. В DraftFields объединены валидация и уведомления операций. Добавлены qa/payment_feedback.py, отчёт и два снимка. npm test (49/49), npm run lint, npm run build и Chromium (2 ширины × 3 темы) прошли.
+
+- 2026-12-17 — Мария Козубенко, frontend-разработчик и тестировщик, maria/feature-payment-hint. По согласованию с Анастасией добавлено пояснение на вкладке «Платёж» в TransactionForm.jsx и App.css. Пройдены npm test (49/49), npm run lint, npm run build и проверка в Chromium на npm run dev (6 ширин × 3 темы). Отчёт и снимки в docs.
