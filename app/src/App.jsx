@@ -249,8 +249,8 @@ export default function App() {
     content = <>
       <div hidden={active !== 'home'}>
         <div className="home-greeting">
-          <div><h2>Привет!</h2><p>Спланируем твой день?</p></div>
-          {!(available && budget.deficitKop > 0) && <CoinMascot mood="happy" size={80} />}
+          <h2>Привет!</h2>
+          <p>Спланируем твой день?</p>
         </div>
         <div className="home-grid" key={budgetVersion}>
           <BudgetSummary budget={budget} budgetError={budgetError} balanceKop={input.balanceKop}
@@ -263,8 +263,11 @@ export default function App() {
         </div>
       </div>
       <div className="operations-panel" hidden={active !== 'operation'}>
-        <TransactionForm key={budgetVersion} mode={type} onModeChange={setType} categories={categories} today={today}
-          onAddCategory={addCategory} onAddTransaction={addTransaction} onAddObligation={addObligation} />
+        <div className="operation-row">
+          <TransactionForm key={budgetVersion} mode={type} onModeChange={setType} categories={categories} today={today}
+            onAddCategory={addCategory} onAddTransaction={addTransaction} onAddObligation={addObligation} />
+          <CoinMascot mood="happy" size={240} className="operation-coin" />
+        </div>
         <Obligations key={'plans-' + budgetVersion} plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
           nextIncomeDate={available ? state.nextIncomeDate : null}
           onPay={id => changeObligation(id, true)} onCancel={id => changeObligation(id, false)} />
