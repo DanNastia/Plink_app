@@ -17,7 +17,7 @@ function MetricIcon({ type }) {
   </svg>
 }
 
-export default function BudgetSummary({ budget, budgetError, balanceKop, nextIncomeDate, onSaveDate, onOpenOperation }) {
+export default function BudgetSummary({ budget, budgetError, balanceKop, nextIncomeDate, onSaveDate, onOpenOperation, children }) {
   const [date, setDate] = useState(nextIncomeDate ?? '')
   const [message, setMessage] = useState('')
   const [editing, setEditing] = useState(false)
@@ -70,6 +70,7 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
         <small role="status">{message}</small>
       </div>
     </div>
+    {children}
     <dl className="metrics">
       <div><dt><MetricIcon type="balance" />Баланс</dt><dd>{money(balanceKop)}</dd></div>
       {available && <div><dt><MetricIcon type="reserve" />В резерве <ContextHint label="Как рассчитывается резерв?">
