@@ -1,11 +1,10 @@
 import CoinMascot from './CoinMascot'
 import { useRef } from 'react'
 
-export default function UserGuide() {
+export default function UserGuide({ children }) {
   const dialog = useRef(null)
   const trigger = useRef(null)
   const title = useRef(null)
-  const done = useRef(null)
 
   function open() {
     dialog.current.showModal()
@@ -17,13 +16,7 @@ export default function UserGuide() {
     <button className="secondary guide-trigger" type="button" ref={trigger}
       aria-haspopup="dialog" onClick={open}>Инструкция</button>
     <dialog className="user-guide" ref={dialog} aria-labelledby="guide-title"
-      onClose={() => trigger.current.focus()}
-      onKeyDown={event => {
-        if (event.key === 'Tab') {
-          event.preventDefault()
-          done.current.focus()
-        }
-      }}>
+      onClose={() => trigger.current.focus()}>
       <h2 id="guide-title" ref={title} tabIndex={-1} className="mascot-note"><CoinMascot mood="running" animated />Как пользоваться Plink</h2>
       <ol>
         <li><strong>Укажи дату поступления.</strong> На «Главной» найди «До поступления» и нажми «Изменить». Выбери будущую дату и нажми «Применить дату». Plink распределит свободные деньги по дням до поступления.</li>
@@ -34,7 +27,8 @@ export default function UserGuide() {
       </ol>
       <h3>Хотите проверить покупку?</h3>
       <p>На «Главной» нажми «Проверить покупку». Введи сумму в поле «Стоимость покупки, ₽» и сравни дневной бюджет «Сейчас» и «После покупки». Баланс останется прежним.</p>
-      <button ref={done} type="button" onClick={() => dialog.current.close()}>Понятно</button>
+      {children}
+      <button type="button" onClick={() => dialog.current.close()}>Понятно</button>
     </dialog>
   </>
 }
