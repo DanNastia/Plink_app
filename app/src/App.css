@@ -98,8 +98,13 @@ form:not([novalidate]) :is(input, select):user-invalid,
 
 .date-area form { margin-top: var(--space-12); }
 .add-operation { width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--space-8); }
-.operations-panel { max-width: 640px; }
-.operations-panel > * + * { margin-top: var(--space-16); }
+.operations-panel { --form-width: 640px; }
+.operations-panel > * + * { max-width: var(--form-width); margin-top: var(--space-16); }
+.operation-row { display: grid; grid-template-columns: min(100%, var(--form-width)) minmax(0, 1fr); }
+.operation-coin { display: none; }
+@media (min-width: 768px) {
+  .operation-coin { display: block; place-self: center; max-width: 80%; height: auto; pointer-events: none; }
+}
 .operation-form .switch { padding: var(--space-4); gap: var(--space-4); border-radius: var(--radius-control); background: var(--surface-soft); margin-bottom: var(--space-16); }
 .operation-form .switch button { padding-inline: var(--space-4); }
 nav { position: fixed; z-index: 2; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-4) 0; background: var(--surface); border-top: 1px solid var(--border); }
@@ -198,16 +203,13 @@ li { border-color: color-mix(in srgb, var(--border) 30%, transparent); }
   padding-block: var(--space-32);
 }
 .welcome section { padding: clamp(1rem, 5vw, 3rem); }
-.welcome-mark, .home-greeting, .forecast-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); }
+.welcome-mark, .forecast-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); }
 .welcome-mark svg { width: clamp(140px, 22vw, 180px); height: auto; flex: none; }
 .welcome-mark .brand { margin-right: 0; }
 .welcome section { background: var(--surface-soft); box-shadow: none; }
 .home-greeting { margin-bottom: var(--space-16); }
 .home-greeting h2 { margin: 0 0 var(--space-4); }
 .home-greeting p { color: var(--muted); }
-.home-greeting svg { flex: none; height: auto; }
-@media (min-width: 768px) { .home-greeting svg { width: 96px; } }
-@media (min-width: 1024px) { .home-greeting svg { width: 112px; } }
 .purchase-forecast h2 { margin-bottom: 0; }
 .forecast-intro, .forecast-note { color: var(--muted); font-size: .9rem; }
 .forecast-heading { margin-bottom: var(--space-16); }
