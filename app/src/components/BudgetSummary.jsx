@@ -1,6 +1,6 @@
 import CoinMascot from './CoinMascot'
 import ContextHint from './ContextHint'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { displayDate } from './budgetView'
 import { money } from './money'
 
@@ -18,6 +18,7 @@ function MetricIcon({ type }) {
 }
 
 export default function BudgetSummary({ budget, budgetError, balanceKop, nextIncomeDate, onSaveDate, onOpenOperation, children }) {
+  const reserveCard = useRef(null)
   const [date, setDate] = useState(nextIncomeDate ?? '')
   const [message, setMessage] = useState('')
   const [editing, setEditing] = useState(false)
@@ -73,7 +74,7 @@ export default function BudgetSummary({ budget, budgetError, balanceKop, nextInc
     {children}
     <dl className="metrics">
       <div><dt><MetricIcon type="balance" />Баланс</dt><dd>{money(balanceKop)}</dd></div>
-      {available && <div><dt><MetricIcon type="reserve" />В резерве <ContextHint label="Как рассчитывается резерв?">
+      {available && <div ref={reserveCard}><dt className="reserve-label"><MetricIcon type="reserve" />В резерве <ContextHint anchorRef={reserveCard} label="Как рассчитывается резерв?">
         Сюда входят неоплаченные платежи со сроком раньше следующего поступления, в том числе просроченные. Список обязательных платежей находится в разделе «Операции».
       </ContextHint></dt><dd>{money(budget.reserveKop)}</dd></div>}
     </dl>
