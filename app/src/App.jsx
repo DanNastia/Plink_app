@@ -20,6 +20,12 @@ import ExpenseChart from './components/ExpenseChart'
 import TransactionList from './components/TransactionList'
 import './App.css'
 
+const operationMessages = {
+  expense: 'На что сегодня ушли деньги? Давай запишем!',
+  income: 'Сколько сегодня поступило? Давай учтём!',
+  plan: 'Что нам предстоит оплатить? Давай запланируем!',
+}
+
 const welcomeKey = 'plink.welcomeSeen.v1'
 
 function readWelcomeSeen() {
@@ -266,7 +272,14 @@ export default function App() {
         <div className="operation-row">
           <TransactionForm key={budgetVersion} mode={type} onModeChange={setType} categories={categories} today={today}
             onAddCategory={addCategory} onAddTransaction={addTransaction} onAddObligation={addObligation} />
-          <CoinMascot mood="happy" size={240} className="operation-coin" />
+          <div className="operation-guide">
+            <div className="operation-speech" aria-live="polite">
+              {Object.entries(operationMessages).map(([mode, message]) =>
+                <span key={mode} aria-hidden={mode !== type}>{message}</span>
+              )}
+            </div>
+            <CoinMascot mood="happy" size={240} className="operation-coin" />
+          </div>
         </div>
         <Obligations key={'plans-' + budgetVersion} plans={state.obligations} transactions={state.transactions} categories={categories.expense} today={today}
           nextIncomeDate={available ? state.nextIncomeDate : null}
