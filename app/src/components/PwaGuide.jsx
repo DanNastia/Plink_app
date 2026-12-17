@@ -1,3 +1,4 @@
+import UserGuide from './UserGuide'
 import { useEffect, useRef, useState } from 'react'
 
 function standalone() {
@@ -12,7 +13,7 @@ function installGuide() {
   return 'В меню браузера выберите «Установить приложение» или «Добавить на главный экран». Если такого пункта нет, продолжайте работу в браузере.'
 }
 
-export default function PwaMenu() {
+export default function PwaGuide() {
   const promptEvent = useRef(null)
   const [installed, setInstalled] = useState(standalone)
   const [guide, setGuide] = useState(false)
@@ -74,15 +75,15 @@ export default function PwaMenu() {
   }
 
   return <>
-    <details className="app-menu">
-      <summary>Меню</summary>
-      <div className="menu-content">
+    <UserGuide>
+      <div className="install-info">
+        <h3>Установка приложения</h3>
         <p>Операции хранятся в этом браузере на этом устройстве.</p>
         <small>{offlineReady ? 'Plink готов к работе без сети.' : 'Для первого автономного запуска откройте Plink с интернетом.'}</small>
-        {!installed && <button onClick={install}>Установить Plink</button>}
+        {!installed && <button type="button" onClick={install}>Установить Plink</button>}
         {!installed && guide && <div><p>{installGuide()}</p><button className="secondary" onClick={() => setGuide(false)}>Закрыть подсказку</button></div>}
       </div>
-    </details>
+    </UserGuide>
     {waiting && dismissed !== waiting && <div className="update-notice">
       <strong role="status">Доступно обновление</strong>
       {instructions && <p role="status">Завершите ввод и сохраните операции в каждом открытом окне. Закройте все вкладки и окна Plink, затем откройте приложение снова.</p>}

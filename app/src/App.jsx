@@ -1,9 +1,8 @@
 import CoinMascot from './components/CoinMascot'
-import UserGuide from './components/UserGuide'
 import WelcomeScreen from './components/WelcomeScreen'
 import BudgetManagement from './components/BudgetManagement'
 import { newBudget } from './components/newBudget.js'
-import PwaMenu from './components/PwaMenu'
+import PwaGuide from './components/PwaGuide'
 import Navigation from './components/Navigation'
 import { sections } from './components/sections'
 import ThemeSwitcher from "./components/ThemeSwitcher"
@@ -283,7 +282,7 @@ export default function App() {
       if (section.id !== activeSection.id) navigate(lastView.current[section.id] ?? section.views[0].id)
     }} />
     <main inert={pending} aria-busy={pending}>
-      <header><div className="brand-group"><span className="brand">plink<span>.</span></span><small>не дай своей монетке убежать</small></div><span>{displayDate(today)}</span><ThemeSwitcher /><UserGuide /><PwaMenu /></header>
+      <header><div className="brand-group"><span className="brand">plink<span>.</span></span><small>не дай своей монетке убежать</small></div><span>{displayDate(today)}</span><ThemeSwitcher /><PwaGuide /></header>
       <h1 ref={heading} tabIndex={-1}>{activeSection.label}</h1>
       {state && activeSection.views.length > 1 && <div className="view-switch" role="group" aria-label={activeSection.label}>
         {activeSection.views.map(view => <button key={view.id} type="button" className="secondary"
