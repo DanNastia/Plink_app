@@ -4,18 +4,18 @@ import { money } from './money'
 
 const percent = new Intl.NumberFormat('ru-RU', { style: 'percent', maximumFractionDigits: 1 })
 const categoryColors = new Map([
-  ['Продукты', '#78966A'], ['ЖКХ', '#D9B87C'], ['Транспорт', '#B6A6CB'],
-  ['Еда вне дома', '#ABBC93'], ['Бары и рестораны', '#B98575'], ['Подарки', '#CDD3C5'],
-  ['Здоровье', '#749EA4'], ['Одежда', '#CD9CAB'], ['Развлечения', '#8494B1'],
-  ['Образование', '#BEA382'], ['Связь и подписки', '#94B4A0'],
-  ['Бытовые покупки', '#9F91AD'], ['Прочее', '#96988A'],
+  ['Продукты', 'light-dark(var(--navy), #91A9DA)'], ['ЖКХ', 'var(--champagne)'], ['Транспорт', 'var(--gold)'],
+  ['Еда вне дома', 'light-dark(var(--sapphire), #7189BB)'], ['Бары и рестораны', 'var(--taupe)'], ['Подарки', '#839BC7'],
+  ['Здоровье', '#B17F28'], ['Одежда', '#627AA7'], ['Развлечения', '#F1D89C'],
+  ['Образование', '#967F68'], ['Связь и подписки', '#A8BCD9'],
+  ['Бытовые покупки', '#D69D43'], ['Прочее', '#838492'],
 ])
 
 function categoryColor(title) {
   if (categoryColors.has(title)) return categoryColors.get(title)
   let hash = 0
   for (const letter of title) hash = (Math.imul(hash, 31) + letter.codePointAt(0)) >>> 0
-  return `hsl(${hash % 360} 25% 63%)`
+  return `hsl(${hash % 2 ? 218 : 40} 48% ${45 + hash % 37}%)`
 }
 
 // Angles run clockwise from noon. Both boundaries use the same end points
