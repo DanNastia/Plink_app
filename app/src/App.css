@@ -37,7 +37,7 @@ section { min-width: 0; background: var(--surface); border-radius: var(--radius-
 .metrics > div { padding: var(--space-16); border-radius: 16px; background: var(--surface-neutral); }
 .metrics > div + div { background: var(--surface); }
 .metrics dt { min-height: 44px; }
-.metrics .hint-text:not([hidden]) { margin-bottom: var(--space-16); }
+.metrics .reserve-label { flex-wrap: nowrap; }
 .metrics dd { font: 600 1.4rem/1.25 var(--font-ui); }
 .brand-group { display: grid; gap: 0; }
 .brand-group small { max-width: 22ch; font-size: .8rem; }
@@ -347,6 +347,17 @@ header { border-color: var(--surface-soft); }
   border-radius: var(--radius-control);
   font: 400 1rem/1.5 var(--font-ui);
   overflow-wrap: anywhere;
+}
+
+.floating-hint:not([hidden]) {
+  position: fixed;
+  z-index: 4;
+  width: 300px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: var(--space-12) var(--space-16);
+  box-shadow: 0 6px 24px var(--shadow);
 }
 
 .guide-trigger { padding-inline: var(--space-8); font-size: .875rem; }
