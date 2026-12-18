@@ -95,7 +95,7 @@ export default function DraftFields({ categories, today, type, onAddCategory, on
     <label>{isPlan ? 'Срок оплаты' : 'Дата'}<input aria-describedby={id + '-date'} type="date" required max={isPlan ? undefined : today} value={date} onChange={e => setDate(e.target.value)} />
       <small id={id + '-date'} className="input-error">{isPlan ? 'Укажите срок оплаты.' : 'Укажите дату не позднее сегодняшней.'}</small></label>
     {!isPlan && <label>Комментарий (необязательно)<input value={text} onChange={e => setText(e.target.value)} /></label>}
-    <button disabled={editingCategory} onClick={event => {
+    <button data-operation={type} disabled={editingCategory} onClick={event => {
       if (isPlan && feedback && event.detail > 1) event.preventDefault()
     }}>{isPlan ? 'Сохранить платёж' : type === 'income' ? 'Добавить доход' : 'Добавить расход'}</button>
     {saveError && <small role="alert">{saveError}</small>}

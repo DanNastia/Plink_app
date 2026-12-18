@@ -11,13 +11,19 @@
   --champagne: #E7E2CE;
   --ivory: #F5F4F0;
   --gold: #F8C64E;
+  --gold-hover: #FAD46B;
+  --gold-pressed: #E8B435;
+  --ivory-pressed: #DCD6BF;
   --white: #FFFFFF;
   --brand: light-dark(var(--sapphire), var(--champagne));
   --heading: light-dark(var(--navy), var(--ivory));
   --midnight: #0C1630;
   --bg: light-dark(var(--ivory), var(--midnight));
   --surface: light-dark(var(--white), var(--navy));
-  --surface-soft: light-dark(var(--champagne), #1D305B);
+  --surface-soft: light-dark(var(--champagne), #243A65);
+  --budget-bg: light-dark(var(--navy), #1D305B);
+  --nav-active: light-dark(var(--champagne), var(--sapphire));
+  --amount: light-dark(var(--navy), var(--champagne));
   --surface-neutral: light-dark(#E5EAF3, #1D305B);
   --text: light-dark(#17213B, var(--ivory));
   --muted: light-dark(#4B5872, #D1D8E6);
@@ -27,12 +33,12 @@
   --error-on-soft: var(--error);
   --action-bg: var(--sapphire);
   --action-text: var(--white);
-  --action-hover: light-dark(var(--navy), #4C6290);
+  --action-hover: var(--navy);
   --action-pressed: light-dark(var(--midnight), var(--navy));
-  --border: light-dark(#DEDCD5, var(--sapphire));
-  --divider: light-dark(var(--taupe), var(--sapphire));
+  --border: light-dark(#DEDCD5, rgb(209 216 230 / 22%));
+  --divider: light-dark(var(--taupe), var(--border));
   /* Keep control edges distinguishable even on Champagne. */
-  --control-border: light-dark(color-mix(in srgb, var(--taupe) 44%, var(--sapphire)), var(--taupe));
+  --control-border: light-dark(color-mix(in srgb, var(--taupe) 44%, var(--sapphire)), #92A4C8);
   --focus: var(--brand);
   --chart-fill: var(--gold);
   --warning: light-dark(#765527, #E8C999);
