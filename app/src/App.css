@@ -11,12 +11,13 @@ h2 { font-size: 1.25rem; line-height: 1.25; margin-bottom: var(--space-16); }
 section { min-width: 0; background: var(--surface); border-radius: var(--radius-card); padding: var(--space-16); overflow-wrap: anywhere; border: 1px solid var(--border); }
 /* Финансовая сводка */
 .summary { container-type: inline-size; border: 0; padding: 0; background: transparent; box-shadow: none; }
-.limit { padding: clamp(1rem, 3vw, 2rem); background: var(--navy); color: var(--ivory); --focus: var(--champagne); --error-on-soft: var(--error-on-navy); border-radius: 24px; }
+.limit { padding: clamp(1rem, 3vw, 2rem); background: var(--budget-bg); color: var(--ivory); --focus: var(--champagne); --error-on-soft: var(--error-on-navy); border-radius: 24px; }
 .limit h2 { color: var(--white); margin: 0; font-size: 1.125rem; }
 .daily-amount { color: var(--champagne); }
-.limit .hint-button, .limit label, .summary .limit small, .limit .secondary { color: var(--ivory); }
+.limit .hint-button, .limit label, .limit .secondary { color: var(--ivory); }
+.summary .limit small, .date-label span, .share-label span:last-child { color: #D1D8E6; }
 .limit button { border-color: var(--ivory); }
-.limit button:enabled:hover { background: var(--sapphire); }
+.limit button:enabled:is(:hover, :active) { background: var(--sapphire); color: var(--ivory); }
 .daily-amount { display: block; font: clamp(2.4rem, 6vw, 3.5rem)/1.15 var(--font-display); letter-spacing: -.035em; }
 .free-share { margin-block: var(--space-24); }
 .share-label { display: flex; justify-content: space-between; gap: var(--space-12); flex-wrap: wrap; font-size: .95rem; }
@@ -66,9 +67,34 @@ option { background: var(--surface); color: var(--text); }
 input::placeholder { color: var(--muted); opacity: 1; }
 button, summary { background: var(--action-bg); color: var(--action-text); font-weight: 600; }
 button:disabled { background: var(--disabled-bg); color: var(--disabled-text); cursor: default; }
-.secondary, summary { background: var(--surface); color: var(--heading); }
+/* Переменные действия применяются и при наведении, и при нажатии. */
+.add-operation, .welcome button, [data-operation="income"] {
+  --action-bg: var(--gold);
+  --action-text: var(--navy);
+  --action-hover: var(--gold-hover);
+  --action-pressed: var(--gold-pressed);
+  border-color: light-dark(var(--sapphire), transparent);
+}
+[data-operation="expense"] {
+  --action-bg: var(--ivory);
+  --action-text: var(--navy);
+  --action-hover: var(--champagne);
+  --action-pressed: var(--ivory-pressed);
+}
+.secondary, summary {
+  --action-bg: light-dark(var(--ivory), var(--surface-soft));
+  --action-text: var(--heading);
+  --action-hover: light-dark(var(--champagne), var(--sapphire));
+  --action-pressed: light-dark(var(--ivory-pressed), var(--navy));
+}
+.budget-management dialog button:not(.secondary) {
+  --action-bg: #893D39;
+  --action-hover: #77322F;
+  --action-pressed: #602B29;
+}
+.metrics dd, .plan b, .forecast dd strong, .donut-center strong { color: var(--amount); }
 .switch, .actions { display: flex; gap: var(--space-8); }
-.switch button { flex: 1; background: var(--bg); color: var(--heading); }
+.switch button { flex: 1; background: light-dark(var(--ivory), var(--navy)); color: var(--heading); }
 .switch button[aria-pressed=true] { background: light-dark(var(--navy), var(--sapphire)); color: var(--action-text); border: 2px solid var(--focus); }
 @media (hover: hover) {
   button:enabled:hover, summary:hover { background: var(--action-hover); color: var(--action-text); }
@@ -133,7 +159,7 @@ form:not([novalidate]) :is(input, select):user-invalid,
   padding: var(--space-12) var(--space-16);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  background: var(--surface);
+  background: var(--surface-soft);
   color: var(--heading);
   text-align: center;
   text-wrap: balance;
@@ -161,11 +187,12 @@ form:not([novalidate]) :is(input, select):user-invalid,
 .operation-form .switch button { padding-inline: var(--space-4); }
 .payment-hint { flex-basis: 100%; margin: var(--space-4) var(--space-8) var(--space-8); color: var(--muted-on-soft); font-size: .875rem; }
 nav { position: fixed; z-index: 2; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-4) 0; background: var(--surface); border-top: 1px solid var(--border); }
-nav button { display: grid; place-items: center; gap: var(--space-4); background: transparent; color: var(--muted); border: 0; padding: var(--space-4) 0; font-size: .75rem; overflow-wrap: anywhere; }
+nav button { display: grid; place-items: center; gap: var(--space-4); background: transparent; color: var(--muted-on-soft); border: 0; padding: var(--space-4) 0; font-size: .75rem; overflow-wrap: anywhere; }
 nav svg { width: 22px; height: 22px; }
 nav [aria-current="page"], .view-switch [aria-pressed="true"] {
-  background: var(--surface-soft); color: var(--heading);
+  background: var(--nav-active); color: var(--heading);
 }
+nav [aria-current="page"] svg { color: light-dark(currentColor, var(--gold)); }
 .view-switch { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-bottom: var(--space-16); }
 .view-switch [aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2em; }
 :root { --nav-space: 5rem; scroll-padding-block: var(--space-16) max(var(--nav-space), env(safe-area-inset-bottom)); }
@@ -211,7 +238,7 @@ header { border-color: var(--surface-soft); }
   header .brand-group { max-width: 155px; position: fixed; top: var(--space-24); left: var(--space-24); z-index: 3; }
 }
 
-.budget-management .reset-link { background: transparent; border: 0; color: var(--brand); font-size: .875rem; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; min-height: 44px; }
+.budget-management .reset-link { background: transparent; border: 0; color: var(--error); font-size: .875rem; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; min-height: 44px; }
 .budget-management .reset-link:focus-visible,
 .budget-management .reset-link:hover { color: var(--text); background: var(--surface-soft); }
 .budget-management .reset-link:active { color: var(--text); background: var(--surface-neutral); }
@@ -272,7 +299,7 @@ header { border-color: var(--surface-soft); }
   width: 100%;
   padding: var(--space-16);
   border-radius: var(--radius-card);
-  border-color: var(--divider);
+  border-color: var(--control-border);
   background: var(--surface-soft);
   color: var(--heading);
   text-align: left;
@@ -341,8 +368,8 @@ header { border-color: var(--surface-soft); }
   width: fit-content;
   max-width: min(100%, 32ch);
   padding: var(--space-8) var(--space-12);
-  background: var(--surface);
-  color: var(--text);
+  background: var(--surface-soft);
+  color: var(--heading);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   font: 400 1rem/1.5 var(--font-ui);
@@ -437,7 +464,7 @@ nav button:is(:hover, :active):focus-visible { outline-color: var(--action-text)
   border: 1px solid transparent; background: var(--surface); color: var(--text);
   overflow-wrap: anywhere;
 }
-.donut-legend i { width: .75rem; height: .75rem; border-radius: 50%; border: 1px solid var(--border); }
+.donut-legend i { width: .75rem; height: .75rem; border-radius: 50%; border: 1px solid var(--control-border); }
 .donut-legend button:is(:hover, :active, [aria-pressed=true]) {
   background: var(--surface-soft); color: var(--text);
 }
