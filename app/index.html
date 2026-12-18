@@ -7,11 +7,25 @@
     <meta name="theme-color" content="#f5f4f0" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <style>
-      :root { color-scheme: light dark; background: light-dark(#F5F4F0, #0C1630); }
-      :root[data-theme="light"] { color-scheme: light; }
-      :root[data-theme="dark"] { color-scheme: dark; }
+      :root { color-scheme: only light dark; background: light-dark(#F5F4F0, #0C1630); }
+      :root[data-theme="light"] { color-scheme: only light; }
+      :root[data-theme="dark"] { color-scheme: only dark; }
+      @media (prefers-color-scheme: light) {
+        :root[data-auto-dark] { color-scheme: only dark; }
+      }
     </style>
     <script>
+      // Некоторые браузеры принудительно затемняют даже only light.
+      // Проверяем нативный light-dark() до выбора темы: при сборке Vite
+      // заменяет его в CSS на prefers-color-scheme, который может остаться светлым.
+      const probe = document.createElement('span')
+      probe.style.cssText = 'color-scheme: only light; color: light-dark(black, white)'
+      document.documentElement.append(probe)
+      if (probe.style.color && getComputedStyle(probe).color === 'rgb(255, 255, 255)') {
+        document.documentElement.setAttribute('data-auto-dark', '')
+      }
+      probe.remove()
+
       // Выбрать фон до первого кадра, включая запуск из кеша PWA.
       try {
         const mode = localStorage.getItem('plink.theme')

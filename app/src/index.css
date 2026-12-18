@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: only light dark;
   --coin: #F9E09C;
   --coin-outline: #856F40;
   --coin-accent: light-dark(#849971, #ACC09C);
@@ -58,8 +58,11 @@
   color: var(--text);
   background: var(--bg);
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: only light; }
+:root[data-theme="dark"] { color-scheme: only dark; }
+@media (prefers-color-scheme: light) {
+  :root[data-auto-dark] { color-scheme: only dark; }
+}
 @media (prefers-reduced-motion: reduce) { :root { --motion: 0s; } }
 * { box-sizing: border-box; }
 body, h1, h2, p, dl, dd, ul { margin: 0; }
