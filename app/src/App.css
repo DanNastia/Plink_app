@@ -50,6 +50,16 @@ input[type="date"] { max-inline-size: 100%; }
 label { gap: var(--space-4); font-size: .95rem; }
 input, select, button, summary { min-height: 44px; border: 1px solid var(--control-border); border-radius: var(--radius-control); padding: var(--space-8) var(--space-12); }
 input, select { width: 100%; min-width: 0; font-size: 1rem; background: var(--surface); color: var(--text); }
+/* На iOS растягиваем поле даты по ширине колонки формы. */
+@supports (-webkit-touch-callout: none) {
+  .operation-form input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: auto;
+    justify-self: stretch;
+    margin: 0;
+  }
+}
 input:focus, select:focus { border-color: var(--focus); }
 option { background: var(--surface); color: var(--text); }
 @media (forced-colors: none) {
